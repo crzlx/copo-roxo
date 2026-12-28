@@ -139,6 +139,12 @@ body:has(#deck[open]){overflow:hidden}
 #page{font-size:14px;font-weight:750}
 @media(max-width:750px){.slides{gap:12px}.slides>.between{font-size:14px}#panel section{grid-template-columns:1fr;gap:12px}#panel h2{font-size:28px;margin:0 0 14px}#panel p{font-size:16px}#panel aside{padding:15px}#panel aside div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;font-size:14px}#panel aside b{font-size:18px}#deck button{padding:10px;font-size:14px}#showCosts{width:100%}#page{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){#panel section{animation:arrive .24s ease-out}}
+
+.reportStart{margin:17px 0 0;border:1px solid #e9e2f1}
+#summary #showReport{font-size:15px;padding:12px 17px;background:#672397}
+#panel .explain{padding:15px 18px;border-left:3px solid #c8fa85;background:#ffffff0c;border-radius:0 14px 14px 0}
+#panel .exampleTag{color:#d5fa96;font-weight:800;letter-spacing:.07em;font-size:12px;display:block;margin-bottom:12px}
+@media(max-width:750px){#summary #showReport{width:100%}#deck .slides>.between:first-child b{font-size:13px}}
 </style></head><body><main>
 <header class="between"><strong><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path d="M5 13h22l-3 18q0 3-4 3h-8q-4 0-4-3Z" fill="#511474"/><path stroke="#511474" stroke-width="3" d="M6 12h20M17 11l5-9h7" fill="none" stroke-linecap="round"/><path fill="#b6df61" d="M15 10Q4 10 5 1q10 0 10 9"/></svg>Copo Roxo</strong><span>Modo demonstração</span></header>
 <nav aria-label="Área"><button id="register" aria-pressed="true">Caixa</button><button id="report" aria-pressed="false">Fechamento</button><button id="reference" aria-pressed="false">Referência de custos</button></nav>
@@ -155,7 +161,7 @@ body:has(#deck[open]){overflow:hidden}
 <button class="primary" id="finish" disabled>Finalizar venda</button>
 <button id="history"></button></article></section>
 <section id="summary" hidden><div class="between"><h1>Fechamento da sessão</h1><button id="export">Baixar CSV ↓</button></div>
-<div id="metrics"></div><div class="reportgrid"><article><h2>Formas de pagamento</h2><div id="bars"></div><h2>Conferir dinheiro</h2><label>Fundo inicial (R$)<input inputmode="decimal" id="opening" value="0,00" maxlength="10"></label><label>Dinheiro contado (R$)<input inputmode="decimal" placeholder="0,00" id="actual" maxlength="10"></label><p id="expected"></p><strong id="difference" aria-live="polite"></strong></article>
+<div class="deckStart reportStart"><div><b>Como conferir o caixa</b><small>Das vendas à conferência da gaveta · 10 slides</small></div><button id="showReport">▶ &nbsp; Apresentar fechamento</button></div><div id="metrics"></div><div class="reportgrid"><article><h2>Formas de pagamento</h2><div id="bars"></div><h2>Conferir dinheiro</h2><label>Fundo inicial (R$)<input inputmode="decimal" id="opening" value="0,00" maxlength="10"></label><label>Dinheiro contado (R$)<input inputmode="decimal" placeholder="0,00" id="actual" maxlength="10"></label><p id="expected"></p><strong id="difference" aria-live="polite"></strong></article>
 <article><h2>Vendas da sessão</h2><p class="note">Selecione uma venda para rever o comprovante.</p><div id="records"></div></article></div></section>
 <p id="warning" class="note">Demonstração com preços fictícios. Nenhum pagamento é processado. Os registros somem ao recarregar a página.</p>
 <dialog id="proof" aria-labelledby="done"><div class="seal">✓</div><h2 id="done">Venda simulada</h2><p id="receipt"></p><button id="print">Imprimir comprovante</button><button class="primary" id="another">Novo pedido</button></dialog>
@@ -313,6 +319,33 @@ function receipt(x,review){
  get('receipt').textContent=x.text;get('another').textContent=review?'Voltar ao fechamento':'Novo pedido';get('proof').showModal()
 }
 get('print').onclick=()=>window.print()
+
+get('showReport').onclick=()=>{
+ const demo=!history.length
+ const sales=demo?[{v:1950,qty:1,payment:1,time:'14:10'},{v:3600,qty:2,payment:0,time:'14:22'},{v:2400,qty:1,payment:2,time:'14:35'},{v:1950,qty:1,payment:1,time:'14:48'}]:history
+ const n=sales.length,cups=sales.reduce((s,x)=>s+x.qty,0),last=sales[n-1]
+ const amounts=methods.map((_,i)=>sales.reduce((s,x)=>s+(x.payment===i?x.v:0),0))
+ const total=amounts.reduce((a,b)=>a+b,0),cash=amounts[1],average=Math.round(total/n)
+ const start=demo?2000:readMoney('opening'),actual=demo?5900:readMoney('actual')
+ const expected=start===null?null:start+cash
+ const diff=expected===null||actual===null?null:actual-expected
+ const value=x=>x===null?'A informar':money(x)
+ const result=diff===null?'Pendente':diff===0?'Caixa conferido':(diff>0?'Sobram ':'Faltam ')+money(Math.abs(diff))
+ const count=['Pedidos',n],gross=['Total vendido',money(total)],units=['Copos',cups],fund=['Fundo inicial',value(start)],drawer=['Esperado na gaveta',value(expected)],physical=['Dinheiro contado',value(actual)]
+ const pages=[
+ ['O que é o fechamento?', 'É a conferência das vendas da sessão. Vamos ver quanto foi vendido, como os clientes pagaram e quanto deve estar na gaveta.',demo?'Como ainda não há vendas, vamos usar quatro pedidos fictícios. Eles não entram no seu caixa.':'Estes números vêm dos pedidos finalizados no caixa. As simulações da aba de custos ficam de fora.',[count,units,gross]],
+ ['Quanto foi vendido?', 'O campo Vendas soma o valor final de cada pedido, incluindo os adicionais. Entram aqui os pagamentos em Pix, dinheiro e cartão.', 'Esse total é o faturamento da sessão. Para saber o lucro, ainda seria preciso descontar os custos e as despesas.',[...methods.map((m,i)=>[m,money(amounts[i])]),gross]],
+ ['Pedidos ou copos?', 'Cada venda finalizada conta como um pedido. Se uma pessoa comprar três copos juntos, o caixa registra um pedido e três copos.', 'Essa diferença ajuda a comparar o volume de atendimento com a quantidade de porções preparadas.',[count,units,['Copos por pedido',(cups/n).toLocaleString('pt-BR',{maximumFractionDigits:2})]]],
+ ['Qual foi o ticket médio?', 'É o valor médio gasto por pedido. Divida o total vendido pela quantidade de pedidos, mesmo quando um pedido tem vários copos.',money(total)+' ÷ '+n+' = '+money(average)+' por pedido, com arredondamento para centavos.',[gross,count,['Ticket médio',money(average)]]],
+ ['Como os clientes pagaram?', 'As barras mostram a participação de cada forma de pagamento no total vendido. Quanto maior a barra, maior o valor recebido por aquele meio.', 'Confira Pix e cartão nos extratos correspondentes. Só a parte em dinheiro entra na conta da gaveta.',methods.map((m,i)=>[m+' · '+(amounts[i]/total).toLocaleString('pt-BR',{style:'percent',maximumFractionDigits:1}),money(amounts[i])])],
+ ['Quanto havia no início?', 'O fundo inicial é o dinheiro que você colocou na gaveta para dar troco antes da primeira venda. Ele não faz parte do faturamento.', 'Se começou com uma nota de R$ 20, informe R$ 20 no campo Fundo inicial. Se começou com a gaveta vazia, use zero.',[fund,['Vendas em dinheiro',money(cash)]]],
+ ['Quanto deve estar na gaveta?', 'Some o fundo inicial às vendas em dinheiro. O caixa já considera o troco. Se o cliente entrega R$ 20 e recebe R$ 0,50 de volta, entram R$ 19,50.',expected===null?'Preencha o fundo inicial para completar a conta.':money(start)+' + '+money(cash)+' = '+money(expected)+'. Esta demonstração considera que não houve retiradas nem outros depósitos.',[fund,['Vendas em dinheiro',money(cash)],drawer]],
+ ['O caixa bateu?', 'Conte as notas e moedas que estão na gaveta, inclusive o fundo inicial. Digite o resultado em Dinheiro contado. O sistema subtrai o esperado do valor contado.',diff===null?'Volte ao fechamento e preencha os dois campos para conferir. Um campo vazio não vale zero.':diff===0?'Os dois valores são iguais. O dinheiro contado confere com o esperado.':'Uma diferença positiva indica sobra e uma negativa indica falta. Reconte o dinheiro e revise o troco e as formas de pagamento.',[physical,drawer,['Resultado',result]]],
+ ['Como revisar uma venda?', 'Em Vendas da sessão, selecione o pedido pelo número e horário. O comprovante mostra tamanhos, adicionais, quantidades e forma de pagamento.', 'Se houve troco, confira também o valor recebido e o devolvido. É possível imprimir o comprovante de demonstração, sem valor fiscal.',[['Último pedido',prefix(n)+' · '+last.time],['Copos',last.qty],[methods[last.payment],money(last.v)]]],
+ ['Como guardar o resumo?', 'Use Baixar CSV para abrir as vendas em uma planilha. Cada linha contém o número do pedido, hora, quantidade de copos, pagamento e total.',demo?'O botão fica disponível após a primeira venda simulada no caixa. Os exemplos desta apresentação não são exportados.':'Exporte antes de recarregar a página. O arquivo contém as vendas, sem os valores da conferência da gaveta. Esta consulta não encerra nem apaga a sessão.',[count,gross,['Conferência',result]]]
+ ]
+ get('deck').dispatchEvent(new CustomEvent('reportSlides',{detail:{pages,demo}}))
+}
 function options(id,labels,action){
  labels.forEach((label,i)=>{const b=document.createElement('button');b.innerHTML=label;b.onclick=()=>{action(i);render()};get(id).append(b)})
 }
@@ -371,7 +404,7 @@ render()
 })()
 </script><script>;(()=>{
 const by=id=>document.getElementById(id),deck=by('deck'),panel=by('panel'),cards=[...document.querySelectorAll('.guide dl>div')]
-const slides=[
+const costs=[
  ['Quanto o cliente paga?',[0,1],[['Tamanho','gSize'],['Preço de venda','gPrice']]],
  ['Quanto custa o açaí?',[2],[['Porção','gSize'],['Base por copo','gBase']]],
  ['O que entra na embalagem?',[3],[['Base','gBase'],['Embalagem','gPack']]],
@@ -383,12 +416,35 @@ const slides=[
  ['Quanto sobrou no total?',[11,12],[['Vendas','gTotal'],['Custos diretos','gSpent'],['Sobra total','gBalance']]],
  ['Como corrigir uma simulação?',[13],[['Copos simulados','gCount'],['Sobra total','gBalance']]]
 ]
-let index=0,start
+let index=0,start,slides=costs,isExample=false
+document.body.append(deck)
+function openDeck(list,title){
+ slides=list
+ deck.setAttribute('aria-label','Apresentação de '+title)
+ deck.querySelector('.slides>.between b').textContent='Copo Roxo / '+title
+ deck.showModal();show(0);by('after').focus()
+}
+deck.addEventListener('reportSlides',e=>{isExample=e.detail.demo;openDeck(e.detail.pages,'Fechamento')})
+
 function show(n){
  index=Math.max(0,Math.min(n,slides.length-1))
  const [title,indices,rows]=slides[index]
  const section=document.createElement('section'),article=document.createElement('article'),aside=document.createElement('aside')
  const titleEl=document.createElement('h2');titleEl.textContent=title;article.append(titleEl)
+ if(slides!==costs){
+ const [,intro,explain,values]=slides[index]
+ const tag=document.createElement('small')
+ tag.className='exampleTag';tag.textContent=isExample?'EXEMPLO FICTÍCIO':'SESSÃO ATUAL';article.prepend(tag)
+ for(const text of [intro,explain]){
+ const p=document.createElement('p');p.textContent=text;article.append(p)
+ }
+ article.lastElementChild.className='explain'
+ aside.innerHTML='<small>FECHAMENTO DA SESSÃO</small>'
+ for(const [label,value] of values){
+ const row=document.createElement('div'),v=document.createElement('b')
+ v.textContent=value;row.append(label,v);aside.append(row)
+ }
+ }else{
  for(const i of indices){
  const card=cards[i],p=document.createElement('p'),name=document.createElement('strong')
  name.textContent=card.querySelector('dt').firstChild.textContent
@@ -404,12 +460,13 @@ function show(n){
  }
  if(index===4||index===5||index===8){const p=document.createElement('p');p.textContent=by(['eqCost','eqLeft',null,null,'eqBalance'][index-4]).textContent;article.append(p)}
  if(index===3){const p=document.createElement('p');p.textContent=by('gItems').textContent;aside.append(p)}
+ }
  section.append(article,aside);panel.replaceChildren(section);panel.scrollTop=0
  by('page').textContent=(index+1)+' / '+slides.length
  by('tracker').innerHTML=slides.map((_,i)=>'<i class="'+(i<=index?'on':'')+'"></i>').join('')
  by('prior').disabled=index===0;by('after').textContent=index===slides.length-1?'Concluir ✓':'Avançar →'
 }
-by('showCosts').onclick=()=>{deck.showModal();show(0);by('after').focus()}
+by('showCosts').onclick=()=>openDeck(costs,'Custos')
 by('exitDeck').onclick=()=>deck.close()
 by('prior').onclick=()=>show(index-1)
 by('after').onclick=()=>index===slides.length-1?deck.close():show(index+1)
