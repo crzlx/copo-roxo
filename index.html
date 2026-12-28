@@ -56,6 +56,16 @@ dialog{color:#321346;border:0;width:min(410px,94%)}dialog::backdrop{background:#
 .guide p{margin:10px 0;max-width:82ch}
 .guide #example{padding:16px 20px;background:#f5edff;border-left:4px solid #722ca3;border-radius:4px 14px 14px 4px;font-size:clamp(16px,1.6vw,20px);font-weight:650;line-height:1.65;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .guide .how{border-top:1px solid #e6dbf2;padding-top:14px;margin-top:18px;color:#624875;font-size:15px}
+.guide h3{font-size:clamp(19px,2vw,23px);letter-spacing:-.03em;margin:30px 0 12px}
+.guide dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+.guide dl>div{border:1px solid #e9def1;border-radius:16px;padding:18px;min-width:0}
+.guide .wide{grid-column:1/-1}
+.guide dt{display:flex;align-items:center;justify-content:space-between;font-weight:800;flex-wrap:wrap;gap:7px;font-size:17px}
+.guide output{font-size:15px;background:#f3eaff;color:#602189;font-weight:800;border-radius:9px;padding:5px 9px;font-variant-numeric:tabular-nums}
+.guide dd{margin:10px 0 0;color:#53415e;line-height:1.65;font-size:15px}
+.guide .math,.guide #gItems{color:#602189;font-weight:750}
+.guide .notice{padding:16px;background:#f1f8e7;color:#364727;border-radius:14px;max-width:none}
+@media(max-width:780px){.guide dl{grid-template-columns:1fr}.guide dl>div{padding:14px}.guide{padding:16px}.guide dt{font-size:16px}}
 </style></head><body><main>
 <header class="between"><strong><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path d="M5 13h22l-3 18q0 3-4 3h-8q-4 0-4-3Z" fill="#511474"/><path stroke="#511474" stroke-width="3" d="M6 12h20M17 11l5-9h7" fill="none" stroke-linecap="round"/><path fill="#b6df61" d="M15 10Q4 10 5 1q10 0 10 9"/></svg>Copo Roxo</strong><span>Modo demonstração</span></header>
 <nav aria-label="Área"><button id="register" aria-pressed="true">Caixa</button><button id="reference" aria-pressed="false">Referência de custos</button></nav>
@@ -82,12 +92,34 @@ dialog{color:#321346;border:0;width:min(410px,94%)}dialog::backdrop{background:#
 <div class="pay"><select id="method" aria-label="Pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select><button id="sell">Simular venda →</button></div></div>
 <div class="ledger"><small>VENDAS SIMULADAS</small><h3 aria-live="polite" id="sales">R$ 0,00</h3><div id="count" aria-live="polite"></div><div class="totals"><div>Custos diretos<b id="spent"></b></div><div>Sobra total<b id="balance"></b></div></div>
 <div id="log"></div><button id="undo">↶ Desfazer última venda</button><p>Valores de exemplo. Recarregue a página para zerar o teste.</p></div></div><aside class="guide" aria-labelledby="guideTitle">
-<h2 id="guideTitle">Quanto sobra de cada copo?</h2>
-<p>O <strong>custo direto</strong> é o que você gasta para preparar um copo. Some o açaí usado na porção (a base), a embalagem e os adicionais. Depois, desconte essa soma do preço de venda.</p>
+<h2 id="guideTitle">Como ler a referência de custos</h2>
+<p>Use esta aba para testar preços antes de mudar o cardápio. A conta abaixo acompanha o copo que você está montando. Os valores iniciais são exemplos em reais (R$).</p>
 <p id="example" aria-live="polite" aria-atomic="true"></p>
-<p><strong>Essa sobra ainda precisa cobrir outras despesas</strong>, como taxas de cartão, impostos, aluguel e energia. Só depois de descontar todas as despesas do período dá para saber se houve lucro.</p>
-<p class="how"><strong>Como testar</strong> · Selecione ou retire a granola e veja quanto muda a sobra. Um adicional incluso no preço também tem custo para a loja. Se quiser cobrar a mais, ajuste o campo <strong>Venda</strong> manualmente.</p>
-<p>Toque em <strong>Simular venda</strong> para somar este copo ao painel roxo. Ele mostra o total das vendas simuladas, o custo delas e a sobra acumulada. A simulação não muda os pedidos do caixa.</p>
+<h3>1. O que entra em cada copo</h3>
+<dl>
+<div><dt>Tamanho <output id="gSize"></output></dt><dd>O número em mililitros (ml) indica quanto cabe no copo. Escolha 300, 500 ou 700 ml. Trocar o tamanho repõe os valores de exemplo de Venda e Base. A embalagem e os adicionais marcados permanecem como estavam.</dd></div>
+<div><dt>Venda (R$) <output id="gPrice"></output></dt><dd>É o preço final que o cliente paga por um copo. Se o copo custa R$ 18 e você cobra R$ 2 a mais por um extra, digite R$ 20. Se o extra já estiver incluso no preço, mantenha R$ 18.</dd></div>
+<div><dt>Base (R$) <output id="gBase"></output></dt><dd>É quanto a loja paga pelo açaí usado em um copo. Divida o preço do pote pelo número de porções que ele rende para esse tamanho. Se um pote de R$ 65 rende 10 porções iguais, cada porção custa R$ 6,50.</dd></div>
+<div><dt>Embalagem (R$) <output id="gPack"></output></dt><dd>Some os descartáveis usados em um pedido de um copo. Por exemplo, R$ 0,50 pelo copo, R$ 0,20 pela tampa e R$ 0,10 pela colher somam R$ 0,80. Se comprar 100 tampas por R$ 20, divida por 100 para achar o custo de uma.</dd></div>
+<div class="wide"><dt>Adicionais <output id="gExtra"></output></dt><dd>O sinal + indica quanto cada porção acrescenta ao custo da loja. Toque para incluir ou retirar. Mesmo quando o cliente recebe um adicional grátis, a loja paga pelo ingrediente. O campo Venda só muda se você editar o preço ou trocar o tamanho.</dd><dd id="gItems"></dd></div>
+</dl>
+<h3>2. Como fazer a conta</h3>
+<dl>
+<div><dt>Custo direto <output id="gCost"></output></dt><dd>É o gasto para preparar uma unidade. Some a base, a embalagem e todos os adicionais selecionados.</dd><dd class="math" id="eqCost"></dd></div>
+<div><dt>Sobra por copo <output id="gLeft"></output></dt><dd>Desconte o custo direto do preço de venda. Se der zero, o preço cobre só o preparo. Se der negativo, a loja já perde dinheiro nesse copo antes de pagar as outras contas.</dd><dd class="math" id="eqLeft"></dd></div>
+</dl>
+<p class="notice"><strong>Por que a sobra ainda não é lucro líquido?</strong> A calculadora considera apenas os itens acima. Ainda é preciso descontar taxas de cartão ou entrega, impostos e despesas da loja, como aluguel, salários e energia. Se sobrarem R$ 9,50 e a taxa do cartão for R$ 0,50, restam R$ 9 para cobrir as demais despesas.</p>
+<h3>3. Como ler o painel roxo</h3>
+<p>O painel soma apenas os copos que você simulou. Você pode editar o próximo copo sem alterar o que já entrou na soma.</p>
+<dl>
+<div><dt>Simular venda</dt><dd>Cada toque acrescenta um copo com os valores atuais. Para testar dois iguais, toque duas vezes. O botão fica desativado se faltar um valor ou se o preço de venda for zero. Nenhum pedido ou pagamento é enviado ao caixa.</dd></div>
+<div><dt>Vendas simuladas <output id="gTotal"></output></dt><dd>É a soma dos preços cobrados em todas as simulações, antes de descontar os custos. Dois copos de R$ 18 somam R$ 36 em vendas.</dd></div>
+<div><dt>Copos simulados <output id="gCount"></output></dt><dd>Conta quantas unidades entraram no teste. A lista mostra até as oito mais recentes, com tamanho, forma de pagamento, adicionais escolhidos e preço. Os totais incluem todas as unidades, mesmo as que saíram da lista.</dd></div>
+<div><dt>Pix, dinheiro ou cartão</dt><dd>Escolha como o cliente pagaria. Essa escolha identifica a venda na lista. A simulação não cobra o cliente, não calcula troco e não desconta taxas automaticamente.</dd></div>
+<div><dt>Custos diretos <output id="gSpent"></output></dt><dd>É a soma dos gastos com o preparo de todos os copos simulados. Se cada um dos dois copos custa R$ 8,50 para preparar, foram gastos R$ 17.</dd></div>
+<div><dt>Sobra total <output id="gBalance"></output></dt><dd>É o total das vendas simuladas menos os custos diretos acumulados. No exemplo de dois copos, R$ 36 menos R$ 17 deixam R$ 19 antes das demais despesas.</dd><dd id="eqBalance" class="math"></dd></div>
+<div class="wide"><dt>Desfazer última venda</dt><dd>Aparece após a primeira simulação. Retira o último copo e recalcula todos os totais. Para zerar só esta aba, desfaça as vendas uma por vez. <strong>Recarregar a página apaga tanto as simulações quanto os pedidos temporários do caixa.</strong></dd></div>
+</dl>
 </aside></section>
 </main><script>;(()=>{
 const el=id=>document.getElementById(id),fmt=v=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),items=[['Banana',80],['Granola',120],['Leite em pó',150]],sizes=[[300,12,4],[500,18,6.5],[700,24,9]],orders=[],chosen=new Set()
@@ -103,6 +135,16 @@ function render(){
  el('example').textContent=ok?'Neste copo de '+current+' ml, gastamos '+fmt(c)+' com açaí'+detail+'. Preparar o copo custa '+fmt(cost)+'. O cliente paga '+fmt(v)+'. '+result:'Confira os três valores acima para ver a conta deste copo.'
 
  const sum=k=>orders.reduce((s,o)=>s+o[k],0),total=sum('v'),spent=sum('cost')
+  const put=(id,value)=>el(id).textContent=value
+ put('gSize',current+' ml')
+ put('gItems',items.map(([name,price],i)=>name+' · '+fmt(price)+(chosen.has(i)?' (incluído)':' (fora da conta)')).join('   /   '))
+ put('gExtra',fmt(extrasCost))
+ for(const [id,n] of Object.entries({gPrice:v,gBase:c,gPack:e,gCost:cost,gLeft:v-cost})) put(id,ok?fmt(n):'—')
+ put('eqCost',ok?fmt(c)+' + '+fmt(e)+' + '+fmt(extrasCost)+' = '+fmt(cost):'Confira os campos acima.')
+ put('eqLeft',ok?fmt(v)+' − '+fmt(cost)+' = '+fmt(v-cost):'Confira os campos acima.')
+ put('gTotal',fmt(total));put('gCount',orders.length);put('gSpent',fmt(spent));put('gBalance',fmt(total-spent))
+ put('eqBalance',fmt(total)+' − '+fmt(spent)+' = '+fmt(total-spent))
+
  el('sales').textContent=fmt(total);el('spent').textContent=fmt(spent);el('balance').textContent=fmt(total-spent)
  el('count').textContent=orders.length===1?'1 copo simulado':orders.length+' copos simulados'
  el('undo').disabled=!orders.length;el('log').replaceChildren()
