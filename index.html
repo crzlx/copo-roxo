@@ -51,6 +51,53 @@ dialog{color:#321346;border:0;width:min(410px,94%)}dialog::backdrop{background:#
 @media(max-width:820px){.pos{grid-template-columns:1fr;gap:15px}nav button{padding:10px 5px;font-size:14px}nav{gap:14px;margin-bottom:15px}#cups{gap:6px}#cups svg{height:85px}#cups b{font-size:16px}.pos h1,.pos h2{font-size:23px}.options button{font-size:13px}#cups span{font-size:13px}.pos article{padding:16px}}
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
 #toppings b{display:block;font-size:13px;font-weight:650;margin-top:3px}#toppings button[aria-pressed=true] b:before{content:"✓ "}#toppings button{min-width:84px}
+body{background:radial-gradient(ellipse at top left,#ebe2fa,transparent 50%),#f7f5fb;min-height:100vh;font-variant-numeric:tabular-nums}
+main{width:min(1170px,94%)}header{padding:20px 0 18px}header strong{font-size:24px;letter-spacing:-1.1px}header span{background:#fff;border:1px solid #e9e1f3;color:#694480}header span:before{content:"";display:inline-block;background:#8a50bd;width:7px;height:7px;border-radius:50%;margin-right:8px}
+.icon{width:19px;height:19px;vertical-align:middle;margin-right:7px}
+nav{gap:8px;border:0;margin-bottom:19px}
+nav button{border:0;border-radius:24px;padding:10px 18px;font-size:14px;color:#624d71}
+nav button:hover{background:#e8dff4}
+nav button[aria-pressed=true]{background:#37154e;color:white;box-shadow:0 4px 12px #40195818}
+.pos{grid-template-columns:minmax(0,1.49fr) minmax(0,1fr);align-items:stretch;gap:19px}
+.pos article,#summary article{border:1px solid #e9e2f1;box-shadow:0 8px 24px #38134509}
+.pos h1,.pos h2,#summary h1{font-weight:800;letter-spacing:-1.1px}
+.pos h3 i{display:inline-grid;place-items:center;border-radius:50%;font-style:normal;font-size:12px;background:#f0e6ff;color:#6d2e9b;width:23px;height:23px;margin-right:6px}
+#demo{font-size:13px;color:#683294;padding:9px 12px;border-radius:20px}
+#demo:not(:disabled):before{content:'▷ ';font-weight:bold}
+#cups{margin:10px 0 0;gap:12px}
+#cups button{background:linear-gradient(165deg,#f1ecf8,#fcfbfe);border-radius:17px;overflow:hidden}
+#cups button[aria-pressed=true]{background:linear-gradient(160deg,#e9d5ff,#f9f3ff)}
+#cups button svg{height:clamp(110px,10vw,144px);transition:transform .25s}
+#cups button:hover svg{transform:translateY(-3px) rotate(-4deg)}
+#cups b{font-size:20px}#cups span{color:#673888;font-weight:750}
+#toppings{gap:11px}#toppings button{background:#fff;border-color:#ded5eb;font-size:14px;padding:11px 6px;border-radius:14px}#toppings button[aria-pressed=true]{background:#f5eaff;border-color:#7537aa}#toppings span{display:block;font-size:24px;margin-bottom:3px}#toppings b{font-size:13px;color:#703a94}
+.buy,.step{display:flex;align-items:center;gap:12px}.buy{margin-top:23px}.step{gap:0;border-radius:13px;border:1px solid #e2d9ed;padding:4px}.step b{min-width:29px;text-align:center}.step button{font-size:19px;width:38px;height:40px;padding:0;border-radius:9px;border:none}
+#add{margin:0;flex:1;min-height:50px;padding:12px 7px;background:linear-gradient(110deg,#7223aa,#552081)}
+.pos .ticket{display:flex;flex-direction:column;background:radial-gradient(ellipse at 95% 0,#5a2682,transparent 57%),#2b103f;border:none;box-shadow:0 14px 35px #3615451c}
+#number{color:#d5b3fb}#qty{border-radius:16px;background:#ffffff14;padding:4px 10px;color:#fff;font-weight:700}
+#basket{flex:1;min-height:108px;margin:20px 0;padding:3px 0;max-height:282px}
+.empty{display:flex;min-height:112px;height:100%;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+.empty .icon{width:36px;height:36px;color:#d5b2f5;margin:0 0 6px}
+.line button{min-height:33px;min-width:34px}
+#sum{font-size:32px;color:#dbffa7}
+#tender button{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:6px;border-radius:13px}
+#tender .icon{margin:0;width:22px;height:22px}
+#finish{font-weight:800;font-size:17px}#finish:disabled{opacity:.68}
+#history{margin-top:12px;font-size:13px;border:none;background:transparent;color:#e2cdf9;padding:8px}
+#notes{gap:6px;margin:3px 0 8px}#notes button{font-size:12px;padding:7px 3px}
+#warning{text-align:center;font-size:12px}
+#proof{text-align:center;border-radius:22px}#proof .seal{background:#def8b9;border-radius:50%;width:48px;margin:0 auto 15px;font-size:26px;line-height:48px;font-weight:800;color:#3d6110}
+#receipt{text-align:left;padding:16px 0;border-block:1px dashed #c5afda;font-size:15px}#proof button{font-size:14px;margin-top:6px;width:100%}
+#metrics,.reportgrid{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}#metrics div,#summary article{background:white;border-radius:18px;padding:22px}#metrics div{font-size:14px;font-weight:700}#metrics b{display:block;font-size:clamp(18px,2.3vw,34px);letter-spacing:-.05em;margin-top:4px;overflow-wrap:anywhere}#metrics div:first-child{background:#38164d;color:#eacfef}#metrics div:first-child b{color:#d5fa96}
+.reportgrid{grid-template-columns:1fr 1fr}#summary h1{margin:0;font-size:26px}#summary h2{font-size:19px;margin:0 0 12px}
+#summary button{border:0;background:#5a2188;color:white;border-radius:12px;padding:12px;font:inherit;font-size:14px;font-weight:750}#summary button:disabled{opacity:.6;cursor:default}#summary button:hover{filter:brightness(.92)}
+#summary #records{max-height:365px}#summary #records button{margin:4px 0;width:100%;background:#f6f0fc;color:#421363;text-align:left}
+#bars progress{width:100%;height:11px;accent-color:#7631ae;margin:6px 0 16px}#summary label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin:8px 0}#summary input{width:42%;border:1px solid #d9c8e9;border-radius:8px;padding:10px;font:inherit}
+@media(max-width:900px){.pos{grid-template-columns:minmax(0,1fr)}.reportgrid{grid-template-columns:1fr}.buy{margin-top:16px}#basket{flex:auto}#metrics{grid-template-columns:1fr 1fr}#ticket{scroll-margin:12px}}
+@media(max-width:580px){header strong{font-size:20px}header{padding:14px 0}nav{gap:3px;justify-content:space-between;margin-bottom:13px}nav button{padding:9px 8px;font-size:12px}nav .icon{display:none}#demo{padding:8px;font-size:11px}.pos h1{font-size:21px}.pos h3{margin:17px 0 9px;font-size:15px}#cups{gap:6px}#cups svg{height:83px!important}#cups b{font-size:16px}#cups button{padding:6px 0 10px}#toppings{gap:6px}#toppings button{font-size:12px;min-width:0;padding:9px 1px}#toppings b{font-size:11px}.buy{gap:7px}#add{font-size:13px}.step button{width:30px}.step b{min-width:24px}#summary h1{font-size:20px}#metrics{gap:9px}#metrics div{padding:14px}.reportgrid article{padding:16px!important}#summary #export{font-size:12px;padding:9px}#sum{font-size:26px}}
+@media(max-width:375px){.menu>.between{flex-wrap:wrap;gap:9px}.buy{flex-wrap:wrap}#add{font-size:12px}.pos h1{font-size:18px}#demo{font-size:10px}nav button{padding:9px 5px;font-size:11px}#toppings button{font-size:11px}#cups span{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.line,.pos,#summary,dialog[open]{animation:arrive .25s ease-out}@keyframes arrive{from{transform:translateY(6px);opacity:.3}}}
+@media print{body:has(#proof[open]) main>*:not(#proof),#proof button,#proof .seal{display:none!important}#proof[open]{position:static;max-height:none;height:auto;overflow:visible;box-shadow:none}#proof::backdrop{background:white}}
 
 .guide{margin-top:22px;padding:clamp(18px,3vw,34px);border-radius:22px;background:white;border:1px solid #e6dbf2}
 .guide h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.04em;margin:0 0 12px}
@@ -67,32 +114,66 @@ dialog{color:#321346;border:0;width:min(410px,94%)}dialog::backdrop{background:#
 .guide .math,.guide #gItems{color:#602189;font-weight:750}
 .guide .notice{padding:16px;background:#f1f8e7;color:#364727;border-radius:14px;max-width:none}
 @media(max-width:780px){.guide dl{grid-template-columns:1fr}.guide dl>div{padding:14px}.guide{padding:16px}.guide dt{font-size:16px}}
+.deckStart{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border-radius:17px;padding:16px 20px;margin:0 0 18px;flex-wrap:wrap}
+.deckStart small{display:block;color:#705a80;font-size:13px;margin-top:2px}
+#showCosts,#after{background:#672397;color:white;font:inherit;font-size:15px;font-weight:800;border:0;border-radius:13px;padding:12px 17px}
+#readAll{margin:20px 0;background:white;border-radius:18px}#readAll summary{padding:19px 24px;cursor:pointer;font-weight:800}#readAll .guide{margin:0;border:none;padding-top:0}#readAll .guide h2{display:none}
+body:has(#deck[open]){overflow:hidden}
+#deck{width:100%;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;background:radial-gradient(ellipse at 80% 30%,#532479,transparent 60%),#200e31;color:#fff}
+.slides{margin:auto;width:min(1120px,92%);height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:18px;padding:clamp(12px,3vh,36px) 0}
+#deck button{color:white;background:#ffffff12;border:1px solid #ffffff49;padding:11px 17px}
+#deck #after{background:#d5fa96;color:#2e0c47}
+#deck button:disabled{opacity:.35;cursor:default}
+#tracker{display:flex;gap:6px}#tracker i{height:4px;flex:1;background:#ffffff25;border-radius:6px}#tracker i.on{background:#c9f68b}
+#panel{overflow-y:auto;display:flex;touch-action:pan-y}
+#panel section{width:100%;margin:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:6%;align-items:center;padding:10px 0}
+#panel h2{font-size:clamp(32px,4vw,57px);line-height:1.08;letter-spacing:-.045em;margin:10px 0 24px}
+#panel p{font-size:clamp(17px,1.46vw,22px);line-height:1.5;color:#f1e9fc;margin:12px 0}
+#panel strong{color:#d5fa96;display:block}
+#panel aside{background:linear-gradient(140deg,#ffffff19,#ffffff08);border:1px solid #eac6ff42;padding:clamp(20px,3vw,42px);border-radius:24px}
+#panel aside div{padding:14px 0;border-bottom:1px solid #ffffff30;color:#ecddfa}
+#panel aside div:last-child{border:0;padding-bottom:0}
+#panel aside b{font-size:clamp(24px,2.5vw,40px);display:block;line-height:1.24;color:white;letter-spacing:-.035em;overflow-wrap:anywhere}
+#panel aside div:last-child b{color:#d5fa96}
+#panel aside small{color:#e4c6ff;letter-spacing:.12em;font-weight:800;font-size:12px}
+#page{font-size:14px;font-weight:750}
+@media(max-width:750px){.slides{gap:12px}.slides>.between{font-size:14px}#panel section{grid-template-columns:1fr;gap:12px}#panel h2{font-size:28px;margin:0 0 14px}#panel p{font-size:16px}#panel aside{padding:15px}#panel aside div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;font-size:14px}#panel aside b{font-size:18px}#deck button{padding:10px;font-size:14px}#showCosts{width:100%}#page{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){#panel section{animation:arrive .24s ease-out}}
 </style></head><body><main>
 <header class="between"><strong><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path d="M5 13h22l-3 18q0 3-4 3h-8q-4 0-4-3Z" fill="#511474"/><path stroke="#511474" stroke-width="3" d="M6 12h20M17 11l5-9h7" fill="none" stroke-linecap="round"/><path fill="#b6df61" d="M15 10Q4 10 5 1q10 0 10 9"/></svg>Copo Roxo</strong><span>Modo demonstração</span></header>
-<nav aria-label="Área"><button id="register" aria-pressed="true">Caixa</button><button id="reference" aria-pressed="false">Referência de custos</button></nav>
+<nav aria-label="Área"><button id="register" aria-pressed="true">Caixa</button><button id="report" aria-pressed="false">Fechamento</button><button id="reference" aria-pressed="false">Referência de custos</button></nav>
 <section id="pos" class="pos">
-<article><h1>Montar copo</h1>
-<div id="cups"></div>
-<h3>Adicionais por copo</h3>
-<div id="toppings" class="options"></div>
-<button class="primary" id="add">+ Adicionar ao pedido</button>
-<details id="activity"><summary id="history"></summary><div id="records"></div></details>
+<article class="menu"><div class="between"><h1>Monte seu açaí</h1><button id="demo">Pedido de exemplo</button></div>
+<h3><i>1</i> Escolha o tamanho</h3><div id="cups"></div>
+<h3><i>2</i> Adicionais por copo</h3><div id="toppings" class="options"></div>
+<div class="buy"><div class="step"><button id="less" aria-label="Diminuir copos">−</button><b id="units">1</b><button id="more" aria-label="Aumentar copos">+</button></div><button class="primary" id="add"></button></div>
 </article>
-<article class="ticket" id="ticket"><div class="between"><h2>Pedido atual</h2><small id="qty"></small></div>
+<article class="ticket" id="ticket"><div class="between"><h2>Pedido <span id="number"></span></h2><small id="qty"></small></div>
 <div id="basket"></div><div class="between"><b>Total a cobrar</b><b id="sum" aria-live="polite"></b></div>
 <h3>Pagamento</h3><div class="options" id="tender"></div>
-<div id="cashbox" hidden><label>Valor recebido (R$)<input id="cash" inputmode="decimal" placeholder="0,00" autocomplete="off" maxlength="10"></label><b id="change" aria-live="polite"></b></div>
+<div id="cashbox" hidden><label>Valor recebido (R$)<input id="cash" inputmode="decimal" placeholder="0,00" autocomplete="off" maxlength="10"></label><div id="notes" class="options"></div><b id="change" aria-live="polite"></b></div>
 <button class="primary" id="finish" disabled>Finalizar venda</button>
-</article></section>
-<p id="warning" class="note">Caixa de demonstração · Valores fictícios. Os registros são temporários e somem ao recarregar. Nenhum pagamento é processado.</p>
-<dialog id="proof" aria-labelledby="done"><h2 id="done">Venda simulada ✓</h2><p id="receipt"></p><button class="primary" id="another">Novo pedido</button></dialog>
-<section id="acai" hidden><p class="note">Simulação independente. Os valores desta aba não alteram os pedidos do caixa.</p><div class="bowl"><div class="bill"><div class="fruit" aria-hidden="true">🫐</div><small>AÇAÍTERIA</small><h1>Referência de custos</h1><p>Escolha o tamanho e os adicionais. Aqui os adicionais aumentam o custo de preparo. Para reproduzir o caixa, digite em Venda o preço final com os extras.</p>
+<button id="history"></button></article></section>
+<section id="summary" hidden><div class="between"><h1>Fechamento da sessão</h1><button id="export">Baixar CSV ↓</button></div>
+<div id="metrics"></div><div class="reportgrid"><article><h2>Formas de pagamento</h2><div id="bars"></div><h2>Conferir dinheiro</h2><label>Fundo inicial (R$)<input inputmode="decimal" id="opening" value="0,00" maxlength="10"></label><label>Dinheiro contado (R$)<input inputmode="decimal" placeholder="0,00" id="actual" maxlength="10"></label><p id="expected"></p><strong id="difference" aria-live="polite"></strong></article>
+<article><h2>Vendas da sessão</h2><p class="note">Selecione uma venda para rever o comprovante.</p><div id="records"></div></article></div></section>
+<p id="warning" class="note">Demonstração com preços fictícios. Nenhum pagamento é processado. Os registros somem ao recarregar a página.</p>
+<dialog id="proof" aria-labelledby="done"><div class="seal">✓</div><h2 id="done">Venda simulada</h2><p id="receipt"></p><button id="print">Imprimir comprovante</button><button class="primary" id="another">Novo pedido</button></dialog>
+<section id="acai" hidden><p class="note">Simulação independente. Os valores desta aba não alteram os pedidos do caixa.</p><div class="deckStart"><div><b>Como ler a referência de custos</b><small>Da montagem do copo à sobra total · 10 slides</small></div><button id="showCosts">▶ &nbsp; Apresentar custos</button></div>
+<dialog id="deck" aria-label="Apresentação da referência de custos">
+<div class="slides">
+<div class="between"><b>Copo Roxo &nbsp; / &nbsp; Custos</b><button id="exitDeck">Fechar ×</button></div>
+<div id="tracker"></div>
+<div id="panel" aria-live="polite"></div>
+<div class="between"><button id="prior">← Voltar</button><span id="page"></span><button id="after">Avançar →</button></div>
+</div></dialog>
+<div class="bowl"><div class="bill"><div class="fruit" aria-hidden="true">🫐</div><small>AÇAÍTERIA</small><h1>Referência de custos</h1><p>Escolha o tamanho e os adicionais. Aqui os adicionais aumentam o custo de preparo. Para reproduzir o caixa, digite em Venda o preço final com os extras.</p>
 <div id="sizes"></div><div id="extras"></div>
 <div class="fields"><label>Venda (R$)<input id="price" type="number" step=".01" min=".01" max="9999"></label><label>Base (R$)<input id="baseCost" type="number" step=".01" min="0" max="9999"></label><label>Embalagem (R$)<input id="pack" type="number" step=".01" min="0" max="9999" value="0.80"></label></div>
 <div class="between"><span>Custo direto</span><b id="cost"></b></div><div class="between"><span>Sobra por copo</span><b id="gain"></b></div>
 <div class="pay"><select id="method" aria-label="Pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select><button id="sell">Simular venda →</button></div></div>
 <div class="ledger"><small>VENDAS SIMULADAS</small><h3 aria-live="polite" id="sales">R$ 0,00</h3><div id="count" aria-live="polite"></div><div class="totals"><div>Custos diretos<b id="spent"></b></div><div>Sobra total<b id="balance"></b></div></div>
-<div id="log"></div><button id="undo">↶ Desfazer última venda</button><p>Valores de exemplo. Recarregue a página para zerar o teste.</p></div></div><aside class="guide" aria-labelledby="guideTitle">
+<div id="log"></div><button id="undo">↶ Desfazer última venda</button><p>Valores de exemplo. Recarregue a página para zerar o teste.</p></div></div><details id="readAll"><summary>Consultar a legenda completa</summary><aside class="guide" aria-labelledby="guideTitle">
 <h2 id="guideTitle">Como ler a referência de custos</h2>
 <p>Use esta aba para testar preços antes de mudar o cardápio. A conta abaixo acompanha o copo que você está montando. Os valores iniciais são exemplos em reais (R$).</p>
 <p id="example" aria-live="polite" aria-atomic="true"></p>
@@ -121,7 +202,7 @@ dialog{color:#321346;border:0;width:min(410px,94%)}dialog::backdrop{background:#
 <div><dt>Sobra total <output id="gBalance"></output></dt><dd>É o total das vendas simuladas menos os custos diretos acumulados. No exemplo de dois copos, R$ 36 menos R$ 17 deixam R$ 19 antes das demais despesas.</dd><dd id="eqBalance" class="math"></dd></div>
 <div class="wide"><dt>Desfazer última venda</dt><dd>Aparece após a primeira simulação. Retira o último copo e recalcula todos os totais. Para zerar só esta aba, desfaça as vendas uma por vez. <strong>Recarregar a página apaga tanto as simulações quanto os pedidos temporários do caixa.</strong></dd></div>
 </dl>
-</aside></section>
+</aside></details></section>
 </main><script>;(()=>{
 const el=id=>document.getElementById(id),fmt=v=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),items=[['Banana',80],['Granola',120],['Leite em pó',150]],sizes=[[300,12,4],[500,18,6.5],[700,24,9]],orders=[],chosen=new Set()
 let current
@@ -161,29 +242,86 @@ el('acai').oninput=render;el('sell').onclick=()=>{orders.push(render());render()
 const get=id=>document.getElementById(id),money=n=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 const cups=[[300,1200],[500,1800],[700,2400]],extras=['Banana','Granola','Leite em pó'],prices=[100,150,200],methods=['Pix','Dinheiro','Cartão'],cart=[],history=[],selected=new Set()
 let cup=1,payment=0
-function tab(ref){
- get('reference').setAttribute('aria-pressed',ref)
- get('register').setAttribute('aria-pressed',!ref)
- get('acai').hidden=!ref;get('pos').hidden=get('warning').hidden=ref
+const draw=i=>`<svg aria-hidden="true" viewBox="0 0 170 135">
+<defs><linearGradient id="body${i}"><stop stop-color="#43105b"/><stop offset=".26" stop-color="#8d39aa"/><stop offset=".68" stop-color="#602381"/><stop offset="1" stop-color="#360f51"/></linearGradient>
+<radialGradient id="berry${i}" cx=".34" cy=".2" r=".83"><stop stop-color="#9771cb"/><stop offset=".4" stop-color="#533568"/><stop offset="1" stop-color="#231135"/></radialGradient>
+<linearGradient id="fruit${i}" x2="0" y2="1"><stop stop-color="#bd4eaa"/><stop offset="1" stop-color="#591055"/></linearGradient></defs>
+<ellipse cx="85" cy="123" rx="44" ry="6" fill="#3e093618"/>
+<g transform="translate(85 123) scale(${.85+i*.07} ${.76+i*.12}) translate(-85 -123)">
+<path d="M97 51L116 6" stroke="#77a338" stroke-width="9" stroke-linecap="round"/><path d="M95 49L114 5" stroke="#d3f777" stroke-width="4" stroke-linecap="round"/>
+<path d="M41 47L54 115Q55 123 85 123T116 115L129 47Z" fill="url(#body${i})"/>
+<path d="M45 66Q85 78 125 66L124 74Q85 86 46 74Z" fill="#f9d99e"/><path d="M45 66Q85 78 125 66L126 60Q85 72 44 60Z" fill="#d85da9"/>
+<ellipse cx="85" cy="46" rx="47" ry="13" fill="#f8c7ed"/>
+<path d="M40 46Q44 33 57 33Q65 20 81 20Q90 13 104 28Q123 27 130 46Q87 67 40 46" fill="url(#fruit${i})"/>
+<path d="M53 40Q80 25 97 36T123 40M70 30Q80 25 87 26" fill="none" stroke="#d379bc" stroke-width="3"/>
+${[0,1,2].map(n=>`<g transform="translate(${56+n*10} ${36-n*5}) rotate(-25)"><ellipse rx="12" ry="9" fill="#cb7927"/><ellipse cy="-3" rx="12" ry="8" fill="#ffe497" stroke="#fff8c8" stroke-width="2"/><path d="M-4 -4l5 3 3-5" stroke="#cd8c4a" stroke-width="2" fill="none"/></g>`).join('')}
+${[[91,30],[109,32],[100,43],[117,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="url(#berry${i})"/><ellipse cx="${x-2}" cy="${y-5}" rx="3" ry="2" fill="#25103e"/>`).join('')}
+<path d="M95 24Q93 7 71 7Q78 22 95 24M95 24Q92 8 106 2Q110 18 95 24" fill="#8ec945"/>
+<g fill="#f6c374">${Array.from({length:16},(_,j)=>`<circle cx="${53+(j*13)%39}" cy="${40+(j*7)%11}" r="${1+j%3*.6}"/>`).join('')}</g>
+<path d="M48 57L58 110" stroke="white" opacity=".15" stroke-width="4" stroke-linecap="round"/>
+<path fill="#d6fa9c" d="M85 111Q66 105 69 88Q84 91 85 111M87 107Q86 89 102 90Q102 103 87 107"/></g></svg>`
+const symbols={
+register:'M3 5h18v12H3zM8 21h8M12 17v4M7 9h4',
+reference:'M5 2h14v20H5zM8 6h8M9 11h.1M15 11h.1M9 16h.1M15 16h.1',
+report:'M4 19V9M12 19V4M20 19v-6',
+Pix:'M3 12l9-9 9 9-9 9zM6 9l3 3 3-3 3 3 3-3M8 16l4-4 4 4',
+Dinheiro:'M2 5h20v14H2zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M5 12h.1M19 12h.1',
+Cartão:'M2 5h20v14H2zM2 9h20M6 15h4',
+bag:'M5 8h14l2 13H3zM8 10V7a4 4 0 0 1 8 0v3'}
+const icon=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${symbols[k]}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+for(const id of ['register','report','reference'])get(id).insertAdjacentHTML('afterbegin',icon(id))
+let units=1
+function tab(id){
+ for(const k of ['register','reference','report'])get(k).setAttribute('aria-pressed',id===k)
+ get('acai').hidden=id!=='reference';get('pos').hidden=id!=='register';get('summary').hidden=id!=='report';get('warning').hidden=id==='reference'
+ if(id==='report')report()
+ window.scrollTo(0,0)
 }
-get('reference').onclick=()=>tab(true);get('register').onclick=()=>tab(false)
-const draw=i=>`<svg aria-hidden="true" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="33" ry="5" fill="#340b5414"/><g transform="translate(60 107) scale(${.76+i*.11}) translate(-60 -107)">
-<path d="M70 45L85 7h15" stroke="#91b951" stroke-linecap="round" stroke-width="6" fill="none"/>
-<path d="M24 44L34 99Q35 106 60 106T86 99L96 44" fill="#552173"/>
-<path d="M27 58Q60 67 93 58L92 67Q60 78 28 67Z" fill="#b86ac0"/>
-<ellipse cx="60" cy="43" rx="37" ry="10" fill="#97449f"/>
-<path d="M25 42Q28 28 42 29Q53 8 70 24Q88 21 95 42Q63 55 25 42" fill="#71257b"/>
-<g fill="#ffde92"><ellipse cx="40" cy="34" rx="10" ry="6"/><ellipse cx="54" cy="29" rx="10" ry="6"/></g>
-<g fill="#322356"><circle cx="73" cy="33" r="8"/><circle cx="83" cy="39" r="7"/><circle cx="63" cy="40" r="6"/></g>
-<path fill="#d6fa9c" d="M62 94Q40 89 47 73Q63 75 62 94M63 91Q62 74 76 76Q77 88 63 91"/></g></svg>`
+for(const id of ['register','reference','report'])get(id).onclick=()=>tab(id)
+get('history').onclick=()=>tab('report')
+get('less').onclick=()=>{units=Math.max(1,units-1);render()}
+get('more').onclick=()=>{units=Math.min(99,units+1);render()}
+get('demo').onclick=()=>{
+ if(cart.length)return
+ cup=1;units=1;selected.clear();selected.add(1);payment=1;get('cash').value='20,00';get('add').click()
+}
+const prefix=n=>'#'+String(n).padStart(3,'0')
+const sumBy=method=>history.reduce((s,x)=>s+(method==null||x.payment===method?x.v:0),0)
+const readMoney=id=>/^\d{1,7}([.,]\d{1,2})?$/.test(get(id).value.trim())?Math.round(Number(get(id).value.trim().replace(',','.'))*100):null
+function reconcile(){
+ const start=readMoney('opening'),actual=readMoney('actual'),expected=start+sumBy(1),diff=actual-expected
+ get('expected').textContent=start===null?'Confira o fundo inicial.':'Esperado na gaveta: '+money(expected)
+ get('difference').textContent=start===null?'':actual===null?'Informe o valor contado para comparar.':diff===0?'Caixa conferido ✓':(diff>0?'Sobram ':'Faltam ')+money(Math.abs(diff))
+}
+get('opening').oninput=get('actual').oninput=reconcile
+function report(){
+ const total=sumBy(),n=history.length
+ get('metrics').innerHTML=['Vendas','Pedidos','Copos','Ticket médio'].map((k,i)=>'<div>'+k+'<b>'+[money(total),n,history.reduce((s,x)=>s+x.qty,0),money(n?Math.round(total/n):0)][i]+'</b></div>').join('')
+ get('bars').innerHTML=methods.map((m,i)=>'<div class="between"><span>'+icon(m)+m+'</span><b>'+money(sumBy(i))+'</b></div><progress aria-label="'+m+'" value="'+sumBy(i)+'" max="'+(total||1)+'"></progress>').join('')
+ get('records').replaceChildren()
+ for(const x of [...history].reverse()){
+ const b=document.createElement('button');b.textContent=x.label+'  ↗';b.onclick=()=>receipt(x,true);get('records').append(b)
+ }
+ if(!n)get('records').textContent='Finalize uma venda no caixa para ver os detalhes aqui.'
+ get('export').disabled=!n;reconcile()
+}
+get('export').onclick=()=>{
+ const lines=['Pedido;Hora;Copos;Pagamento;Total (R$)',...history.map((x,i)=>[i+1,x.time,x.qty,methods[x.payment],(x.v/100).toFixed(2).replace('.',',')].join(';'))]
+ const a=document.createElement('a');a.download='Copo-Roxo-vendas-simuladas.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function receipt(x,review){
+ get('receipt').textContent=x.text;get('another').textContent=review?'Voltar ao fechamento':'Novo pedido';get('proof').showModal()
+}
+get('print').onclick=()=>window.print()
 function options(id,labels,action){
  labels.forEach((label,i)=>{const b=document.createElement('button');b.innerHTML=label;b.onclick=()=>{action(i);render()};get(id).append(b)})
 }
 options('cups',cups.map(([ml,v],i)=>draw(i)+'<b>'+ml+' ml</b><span>'+money(v)+'</span>'),i=>cup=i)
 const extraLabel=i=>extras[i]+' + '+money(prices[i])
 const unit=()=>cups[cup][1]+[...selected].reduce((sum,i)=>sum+prices[i],0)
-options('toppings',extras.map((label,i)=>label+'<b>+ '+money(prices[i])+'</b>'),i=>selected.has(i)?selected.delete(i):selected.add(i))
-options('tender',methods,i=>{payment=i;get('cash').value=''})
+options('toppings',extras.map((label,i)=>'<span aria-hidden="true">'+['🍌','🥣','🥛'][i]+'</span>'+label+'<b>+ '+money(prices[i])+'</b>'),i=>selected.has(i)?selected.delete(i):selected.add(i))
+options('notes',['Exato','R$ 20','R$ 50','R$ 100'],i=>{get('cash').value=([total(),2000,5000,10000][i]/100).toFixed(2).replace('.',',')})
+options('tender',methods.map(m=>icon(m)+m),i=>{payment=i;get('cash').value=''})
 const total=()=>cart.reduce((s,x)=>s+x.n*x.v,0)
 const received=()=>/^\d{1,7}([.,]\d{1,2})?$/.test(get('cash').value.trim())?Math.round(Number(get('cash').value.trim().replace(',','.'))*100):null
 function validate(){
@@ -195,10 +333,13 @@ function validate(){
 get('cash').oninput=validate
 function render(){
  for(const [id,fn] of [['cups',i=>cup===i],['toppings',i=>selected.has(i)],['tender',i=>payment===i]])Array.from(get(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',fn(i)))
- get('add').textContent='+ Adicionar ao pedido · '+money(unit())
+ get('add').textContent='Adicionar ao pedido · '+money(unit()*units)
+ get('units').textContent=units;get('less').disabled=units===1;get('more').disabled=units===99
+ get('demo').disabled=cart.length>0
+ get('number').textContent=prefix(history.length+1)
  const qty=cart.reduce((s,x)=>s+x.n,0)
  get('qty').textContent=qty===1?'1 copo':qty+' copos'
- get('basket').innerHTML=cart.length?'':'<p><small>Adicione um copo para começar.</small></p>'
+ get('basket').innerHTML=cart.length?'':'<div class="empty">'+icon('bag')+'<b>Seu pedido está vazio</b><small>Escolha o tamanho e adicione um copo.</small></div>'
  cart.forEach((x,i)=>{
  const row=document.createElement('div');row.className='line'
  row.innerHTML='<div class="between"><b>Açaí '+x.ml+' ml</b><b>'+money(x.v*x.n)+'</b></div><small>'+x.desc+'</small><button aria-label="Diminuir quantidade">−</button> '+x.n+' <button aria-label="Aumentar quantidade">+</button>'
@@ -206,27 +347,74 @@ function render(){
  get('basket').append(row)
  })
  get('sum').textContent=money(total());validate()
- get('history').textContent='Vendas da sessão ('+history.length+') · '+money(history.reduce((s,x)=>s+x.v,0))
- get('records').replaceChildren()
- for(const x of [...history].reverse()){const d=document.createElement('div');d.textContent=x.label;get('records').append(d)}
- if(!history.length)get('records').textContent='Nenhuma venda finalizada.'
+ get('history').textContent='Vendas da sessão ('+history.length+') · '+money(sumBy())+'  ↗'
 }
 get('add').onclick=()=>{
  const ml=cups[cup][0],v=unit(),desc=[...selected].sort().map(extraLabel).join(' · ')||'Sem adicionais'
  const line=cart.find(x=>x.ml===ml&&x.desc===desc)
- if(line)line.n++;else cart.push({ml,v,desc,n:1})
+ if(line)line.n+=units;else cart.push({ml,v,desc,n:units});units=1
  selected.clear();render()
  if(innerWidth<=820)get('ticket').scrollIntoView({block:'nearest'})
 }
 get('finish').onclick=()=>{
  validate();if(get('finish').disabled)return
- const v=total(),label='#'+(history.length+1)+' · '+methods[payment]+' · '+money(v)
- history.push({v,label})
- get('receipt').textContent=label+'\n\n'+cart.map(x=>x.n+' × '+x.ml+' ml · '+x.desc).join('\n')+(payment===1?'\n\nRecebido '+money(received())+'\nTroco '+money(received()-v):'')+'\n\nDemonstração sem cobrança real.'
- cart.length=0;payment=0;cup=1;selected.clear();get('cash').value='';render();get('proof').showModal()
+
+ const v=total(),time=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),label=prefix(history.length+1)+' · '+time+' · '+methods[payment]+' · '+money(v)
+ const text='Copo Roxo  •  '+prefix(history.length+1)+'  •  '+time+'\n\n'+cart.map(x=>x.n+' × Açaí '+x.ml+' ml  ·  '+money(x.n*x.v)+'\n'+x.desc).join('\n\n')+'\n\nTotal  ·  '+money(v)+'  /  '+methods[payment]+(payment===1?'\nRecebido '+money(received())+'\nTroco '+money(received()-v):'')+'\n\nDemonstração sem valor fiscal ou cobrança real.'
+ const order={v,time,label,payment,qty:cart.reduce((s,x)=>s+x.n,0),text}
+ history.push(order)
+ cart.length=0;payment=0;cup=1;units=1;selected.clear();get('cash').value='';get('actual').value='';render();receipt(order,false)
 }
 get('another').onclick=()=>get('proof').close()
-get('proof').onclose=()=>get('pos').scrollIntoView({block:'start'})
+get('proof').onclose=()=>{if(!get('pos').hidden)window.scrollTo(0,0)}
 render()
+})()
+</script><script>;(()=>{
+const by=id=>document.getElementById(id),deck=by('deck'),panel=by('panel'),cards=[...document.querySelectorAll('.guide dl>div')]
+const slides=[
+ ['Quanto o cliente paga?',[0,1],[['Tamanho','gSize'],['Preço de venda','gPrice']]],
+ ['Quanto custa o açaí?',[2],[['Porção','gSize'],['Base por copo','gBase']]],
+ ['O que entra na embalagem?',[3],[['Base','gBase'],['Embalagem','gPack']]],
+ ['Quanto custa cada extra?',[4],[['Custo dos adicionais','gExtra'],['Preço final informado','gPrice']]],
+ ['Quanto custa preparar um copo?',[5],[['Açaí','gBase'],['Embalagem','gPack'],['Adicionais','gExtra'],['Custo direto','gCost']]],
+ ['Quanto sobra por copo?',[6],[['Venda','gPrice'],['Custo direto','gCost'],['Sobra por copo','gLeft']]],
+ ['Como simular uma venda?',[7,10],[['Venda','gPrice'],['Pagamento','method'],['Copos já simulados','gCount']]],
+ ['O que entrou no painel?',[8,9],[['Copos simulados','gCount'],['Vendas simuladas','gTotal']]],
+ ['Quanto sobrou no total?',[11,12],[['Vendas','gTotal'],['Custos diretos','gSpent'],['Sobra total','gBalance']]],
+ ['Como corrigir uma simulação?',[13],[['Copos simulados','gCount'],['Sobra total','gBalance']]]
+]
+let index=0,start
+function show(n){
+ index=Math.max(0,Math.min(n,slides.length-1))
+ const [title,indices,rows]=slides[index]
+ const section=document.createElement('section'),article=document.createElement('article'),aside=document.createElement('aside')
+ const titleEl=document.createElement('h2');titleEl.textContent=title;article.append(titleEl)
+ for(const i of indices){
+ const card=cards[i],p=document.createElement('p'),name=document.createElement('strong')
+ name.textContent=card.querySelector('dt').firstChild.textContent
+ p.append(name,card.querySelector('dd').textContent);article.append(p)
+ }
+ if(index===5){const p=document.createElement('p');p.textContent='Para chegar ao lucro líquido, ainda é preciso descontar taxas, impostos, aluguel, salários e energia. Esses gastos ficam fora da simulação.';article.append(p)}
+ if(index===9){const p=document.createElement('p');p.textContent=by('example').textContent;article.append(p)}
+ aside.innerHTML='<small>'+(index<6?'COPO SELECIONADO':'PAINEL DE SIMULAÇÃO')+'</small>'
+ for(const [label,id] of rows){
+ const row=document.createElement('div'),v=document.createElement('b')
+ v.textContent=id==='method'?by(id).value:by(id).textContent
+ row.append(label,v);aside.append(row)
+ }
+ if(index===4||index===5||index===8){const p=document.createElement('p');p.textContent=by(['eqCost','eqLeft',null,null,'eqBalance'][index-4]).textContent;article.append(p)}
+ if(index===3){const p=document.createElement('p');p.textContent=by('gItems').textContent;aside.append(p)}
+ section.append(article,aside);panel.replaceChildren(section);panel.scrollTop=0
+ by('page').textContent=(index+1)+' / '+slides.length
+ by('tracker').innerHTML=slides.map((_,i)=>'<i class="'+(i<=index?'on':'')+'"></i>').join('')
+ by('prior').disabled=index===0;by('after').textContent=index===slides.length-1?'Concluir ✓':'Avançar →'
+}
+by('showCosts').onclick=()=>{deck.showModal();show(0);by('after').focus()}
+by('exitDeck').onclick=()=>deck.close()
+by('prior').onclick=()=>show(index-1)
+by('after').onclick=()=>index===slides.length-1?deck.close():show(index+1)
+deck.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();show(e.key==='Home'?0:e.key==='End'?slides.length-1:index+(e.key==='ArrowRight'?1:-1))}}
+panel.ontouchstart=e=>{start=e.touches[0]}
+panel.ontouchend=e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx<0?1:-1));start=null}
 })()
 </script></body></html>
