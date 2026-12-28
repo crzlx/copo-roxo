@@ -50,6 +50,12 @@ dialog{color:#321346;border:0;width:min(410px,94%)}dialog::backdrop{background:#
 #receipt{white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:820px){.pos{grid-template-columns:1fr;gap:15px}nav button{padding:10px 5px;font-size:14px}nav{gap:14px;margin-bottom:15px}#cups{gap:6px}#cups svg{height:85px}#cups b{font-size:16px}.pos h1,.pos h2{font-size:23px}.options button{font-size:13px}#cups span{font-size:13px}.pos article{padding:16px}}
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
+
+.guide{margin-top:22px;padding:clamp(18px,3vw,34px);border-radius:22px;background:white;border:1px solid #e6dbf2}
+.guide h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.04em;margin:0 0 12px}
+.guide p{margin:10px 0;max-width:82ch}
+.guide #example{padding:16px 20px;background:#f5edff;border-left:4px solid #722ca3;border-radius:4px 14px 14px 4px;font-size:clamp(16px,1.6vw,20px);font-weight:650;line-height:1.65;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.guide .how{border-top:1px solid #e6dbf2;padding-top:14px;margin-top:18px;color:#624875;font-size:15px}
 </style></head><body><main>
 <header class="between"><strong><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path d="M5 13h22l-3 18q0 3-4 3h-8q-4 0-4-3Z" fill="#511474"/><path stroke="#511474" stroke-width="3" d="M6 12h20M17 11l5-9h7" fill="none" stroke-linecap="round"/><path fill="#b6df61" d="M15 10Q4 10 5 1q10 0 10 9"/></svg>Copo Roxo</strong><span>Modo demonstração</span></header>
 <nav aria-label="Área"><button id="register" aria-pressed="true">Caixa</button><button id="reference" aria-pressed="false">Referência de custos</button></nav>
@@ -69,13 +75,20 @@ dialog{color:#321346;border:0;width:min(410px,94%)}dialog::backdrop{background:#
 </article></section>
 <p id="warning" class="note">Caixa de demonstração · Valores fictícios. Os registros são temporários e somem ao recarregar. Nenhum pagamento é processado.</p>
 <dialog id="proof" aria-labelledby="done"><h2 id="done">Venda simulada ✓</h2><p id="receipt"></p><button class="primary" id="another">Novo pedido</button></dialog>
-<section id="acai" hidden><p class="note">Simulação independente. Os valores desta aba não alteram os pedidos do caixa.</p><div class="bowl"><div class="bill"><div class="fruit" aria-hidden="true">🫐</div><small>AÇAÍTERIA</small><h1>Referência de custos</h1><p>Escolha o tamanho e os adicionais. Ajuste o preço de venda se quiser cobrar um extra.</p>
+<section id="acai" hidden><p class="note">Simulação independente. Os valores desta aba não alteram os pedidos do caixa.</p><div class="bowl"><div class="bill"><div class="fruit" aria-hidden="true">🫐</div><small>AÇAÍTERIA</small><h1>Referência de custos</h1><p>Escolha o tamanho e os adicionais. Os valores dos adicionais entram no custo de preparo.</p>
 <div id="sizes"></div><div id="extras"></div>
 <div class="fields"><label>Venda (R$)<input id="price" type="number" step=".01" min=".01" max="9999"></label><label>Base (R$)<input id="baseCost" type="number" step=".01" min="0" max="9999"></label><label>Embalagem (R$)<input id="pack" type="number" step=".01" min="0" max="9999" value="0.80"></label></div>
 <div class="between"><span>Custo direto</span><b id="cost"></b></div><div class="between"><span>Sobra por copo</span><b id="gain"></b></div>
 <div class="pay"><select id="method" aria-label="Pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select><button id="sell">Simular venda →</button></div></div>
-<div class="ledger"><small>SIMULAÇÕES DE CUSTO</small><h3 aria-live="polite" id="sales">R$ 0,00</h3><div id="count" aria-live="polite"></div><div class="totals"><div>Custos diretos<b id="spent"></b></div><div>Margem bruta<b id="balance"></b></div></div>
-<div id="log"></div><button id="undo">↶ Desfazer última venda</button><p>Valores fictícios. A margem considera a base, a embalagem e os adicionais. Taxas, impostos e despesas fixas ficam de fora. Recarregue a página para zerar o teste.</p></div></div></section>
+<div class="ledger"><small>VENDAS SIMULADAS</small><h3 aria-live="polite" id="sales">R$ 0,00</h3><div id="count" aria-live="polite"></div><div class="totals"><div>Custos diretos<b id="spent"></b></div><div>Sobra total<b id="balance"></b></div></div>
+<div id="log"></div><button id="undo">↶ Desfazer última venda</button><p>Valores de exemplo. Recarregue a página para zerar o teste.</p></div></div><aside class="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">Quanto sobra de cada copo?</h2>
+<p>O <strong>custo direto</strong> é o que você gasta para preparar um copo. Some o açaí usado na porção (a base), a embalagem e os adicionais. Depois, desconte essa soma do preço de venda.</p>
+<p id="example" aria-live="polite" aria-atomic="true"></p>
+<p><strong>Essa sobra ainda precisa cobrir outras despesas</strong>, como taxas de cartão, impostos, aluguel e energia. Só depois de descontar todas as despesas do período dá para saber se houve lucro.</p>
+<p class="how"><strong>Como testar</strong> · Selecione ou retire a granola e veja quanto muda a sobra. Um adicional incluso no preço também tem custo para a loja. Se quiser cobrar a mais, ajuste o campo <strong>Venda</strong> manualmente.</p>
+<p>Toque em <strong>Simular venda</strong> para somar este copo ao painel roxo. Ele mostra o total das vendas simuladas, o custo delas e a sobra acumulada. A simulação não muda os pedidos do caixa.</p>
+</aside></section>
 </main><script>;(()=>{
 const el=id=>document.getElementById(id),fmt=v=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),items=[['Banana',80],['Granola',120],['Leite em pó',150]],sizes=[[300,12,4],[500,18,6.5],[700,24,9]],orders=[],chosen=new Set()
 let current
@@ -83,11 +96,17 @@ function render(){
  const fields=['price','baseCost','pack'].map(el),ok=fields.every(x=>x.value!==''&&x.validity.valid)
  const [v,c,e]=fields.map(x=>Math.round(x.valueAsNumber*100)),cost=c+e+[...chosen].reduce((s,i)=>s+items[i][1],0)
  el('cost').textContent=ok?fmt(cost):'Confira os valores';el('gain').textContent=ok?fmt(v-cost):'—';el('sell').disabled=!ok
+
+ const extrasCost=cost-c-e
+ const detail=chosen.size?', '+fmt(e)+' com embalagem e '+fmt(extrasCost)+' com adicionais ('+[...chosen].map(i=>items[i][0].toLowerCase()).join(', ')+')':' e '+fmt(e)+' com embalagem, sem adicionais'
+ const result=v>cost?'A diferença de '+fmt(v-cost)+' fica para cobrir as outras despesas.':v===cost?'O preço cobre exatamente o preparo. Não sobra nada para as outras despesas.':'Faltam '+fmt(cost-v)+' só para cobrir o preparo desse copo.'
+ el('example').textContent=ok?'Neste copo de '+current+' ml, gastamos '+fmt(c)+' com açaí'+detail+'. Preparar o copo custa '+fmt(cost)+'. O cliente paga '+fmt(v)+'. '+result:'Confira os três valores acima para ver a conta deste copo.'
+
  const sum=k=>orders.reduce((s,o)=>s+o[k],0),total=sum('v'),spent=sum('cost')
  el('sales').textContent=fmt(total);el('spent').textContent=fmt(spent);el('balance').textContent=fmt(total-spent)
- el('count').textContent=orders.length===1?'1 copo vendido':orders.length+' copos vendidos'
+ el('count').textContent=orders.length===1?'1 copo simulado':orders.length+' copos simulados'
  el('undo').disabled=!orders.length;el('log').replaceChildren()
- if(!orders.length)el('log').textContent='Sua primeira venda vai aparecer aqui.'
+ if(!orders.length)el('log').textContent='Use “Simular venda” para incluir o primeiro copo.'
  for(const order of orders.slice(-8).reverse()){const row=document.createElement('div'),b=document.createElement('b');row.className='between';b.textContent=fmt(order.v);row.append(order.desc,b);el('log').append(row)}
  return {v,cost,desc:current+' ml · '+el('method').value+[...chosen].map(i=>' · '+items[i][0]).join('')}
 }
