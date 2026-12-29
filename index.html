@@ -518,7 +518,7 @@ function adjust(i){
 }
 function finance(){
  const s=current(),z=stats()
- return tiles([['Saldo esperado',money(z.expected)],['Despesas',money(z.expense)],['Sangrias',money(z.out)],['Reforços',money(z.add)]])+'<div class="two">'+box('Movimentar a gaveta',note('Registre somente dinheiro físico. Uma sangria retira dinheiro sem gerar uma despesa. Um reforço adiciona troco sem gerar uma venda.')+moves.map((m,i)=>button((i===2?'+ ':'− ')+m,'move',i,'',s.closed)).join('')+row('Fundo inicial',money(s.fund))+row('Vendas em dinheiro',money(z.paid[1]))+button('Ver fechamento','nav',6))+box('Movimentos do turno',s.moves.slice().reverse().map(m=>row(moves[m.type]+' · '+esc(m.why)+'<small>'+clock(m.at)+'</small>',(m.type===2?'+ ':'− ')+money(m.v))).join('')||blank('Ainda não há movimentos manuais.'))+'</div>'
+ return tiles([['Valor previsto na gaveta',money(z.expected)],['Despesas',money(z.expense)],['Sangrias',money(z.out)],['Reforços',money(z.add)]])+'<div class="two">'+box('Movimentar a gaveta',note('Registre somente dinheiro físico. Uma sangria retira dinheiro sem gerar uma despesa. Um reforço adiciona troco sem gerar uma venda.')+moves.map((m,i)=>button((i===2?'+ ':'− ')+m,'move',i,'',s.closed)).join('')+row('Fundo inicial',money(s.fund))+row('Vendas em dinheiro',money(z.paid[1]))+button('Ver fechamento','nav',6))+box('Movimentos do turno',s.moves.slice().reverse().map(m=>row(moves[m.type]+' · '+esc(m.why)+'<small>'+clock(m.at)+'</small>',(m.type===2?'+ ':'− ')+money(m.v))).join('')||blank('Ainda não há movimentos manuais.'))+'</div>'
 }
 function move(i){
  modal(moves[i],input('Descrição','reason','','text',52)+input('Valor (R$)','amount','','decimal')+note('Confira os dados antes de registrar. O lançamento ficará no histórico.'),'Confirmar',()=>{
@@ -531,7 +531,7 @@ function move(i){
 const selectedShift=()=>db.shifts[period]||current()
 function difference(s,z){
  const actual=s.closed?s.actual:cents(counted)
- if(actual===null)return 'Informe o dinheiro contado'
+ if(actual===null)return 'Informe o valor encontrado na gaveta'
  const diff=actual-z.expected
  return diff?(diff>0?'Sobram ':'Faltam ')+money(Math.abs(diff)):'Caixa conferido ✓'
 }
@@ -539,13 +539,13 @@ function closing(){
  const s=selectedShift(),z=stats(s)
  return '<div class="between bar">'+pick('Turno','period',db.shifts.map((k,i)=>num(i+1)+' · '+stamp(k.at)+(k.closed?' · Encerrado':' · Aberto')),db.shifts.indexOf(s))+button('Baixar CSV ↓','export','','',!s.orders.length&&!s.moves.length)+'</div>'+
  tiles([['Vendas',money(z.total)],['Pedidos',z.n],['Copos',z.qty],['Ticket médio',money(z.avg)]])+
- '<div class="two">'+box('Conferência da gaveta',row('Fundo inicial',money(s.fund)+(!s.closed?' '+button('Editar','fund') :''))+row('Vendas em dinheiro',money(z.paid[1]))+row('Reforços',money(z.add))+row('Sangrias + despesas',money(z.out+z.expense))+row('Esperado',money(z.expected))+(s.closed?row('Contado',money(s.actual)):input('Dinheiro contado (R$)','counted',counted,'decimal'))+'<p id="diff">'+difference(s,z)+'</p>'+(s.closed?note('Encerrado em '+stamp(s.closed))+(current().closed?button('Abrir novo turno','start','','primary'):''):button('Encerrar turno','end','','primary')))+
+ '<div class="two">'+box('Conferência da gaveta',row('Fundo inicial',money(s.fund)+(!s.closed?' '+button('Editar','fund') :''))+row('Vendas em dinheiro',money(z.paid[1]))+row('Reforços',money(z.add))+row('Sangrias + despesas',money(z.out+z.expense))+row('Valor previsto na gaveta',money(z.expected))+(s.closed?row('Valor encontrado na gaveta',money(s.actual)):input('Valor encontrado na gaveta (R$)','counted',counted,'decimal'))+'<p id="diff">'+difference(s,z)+'</p>'+(s.closed?note('Encerrado em '+stamp(s.closed))+(current().closed?button('Abrir novo turno','start','','primary'):''):button('Encerrar turno','end','','primary')))+
  box('Formas de pagamento',paymentBars(z)+'<h3>Vendas do turno</h3><div class="records">'+(s.orders.slice().reverse().map(o=>button(num(o.id)+' · '+clock(o.at)+' · '+(o.void?'Cancelado':methods[o.method])+' · '+money(o.v),'receipt',o.id)).join('')||blank('Nenhum pedido finalizado.'))+'</div>')+'</div>'
 }
 function download(){
  const s=selectedShift(),z=stats(s)
- const data=[['Data','Tipo','Pedido','Copos','Meio','Valor (R$)'],[stamp(s.at),'Fundo inicial','','','Dinheiro',dec(s.fund)],...s.orders.map(o=>[stamp(o.at),o.void?'Cancelada':'Venda',num(o.id),count(o.rows),methods[o.method],dec(o.void?0:o.v)]),...s.moves.map(m=>[stamp(m.at),moves[m.type],'','','Dinheiro',dec(m.type===2?m.v:-m.v)]),[stamp(s.at),'Esperado na gaveta','','','Dinheiro',dec(z.expected)]]
- if(s.closed)data.push([stamp(s.closed),'Contado','','','Dinheiro',dec(s.actual)])
+ const data=[['Data','Tipo','Pedido','Copos','Meio','Valor (R$)'],[stamp(s.at),'Fundo inicial','','','Dinheiro',dec(s.fund)],...s.orders.map(o=>[stamp(o.at),o.void?'Cancelada':'Venda',num(o.id),count(o.rows),methods[o.method],dec(o.void?0:o.v)]),...s.moves.map(m=>[stamp(m.at),moves[m.type],'','','Dinheiro',dec(m.type===2?m.v:-m.v)]),[stamp(s.at),'Valor previsto na gaveta','','','Dinheiro',dec(z.expected)]]
+ if(s.closed)data.push([stamp(s.closed),'Valor encontrado na gaveta','','','Dinheiro',dec(s.actual)])
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(x=>x.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Copo-Roxo-turno-'+(db.shifts.indexOf(s)+1)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 function seedAllowed(){return db.seq===1&&!current().closed&&!cart.length&&!current().moves.length&&db.shifts.length===1&&db.items.length===9&&db.items.every(x=>x.left>=8&&x.active)&&!db.log.length&&!current().fund}
@@ -601,8 +601,8 @@ const actions={
  end:()=>{
  const s=current(),z=stats()
  if(cart.length||z.pending.length)return toast('Finalize o carrinho e entregue ou cancele os pedidos pendentes.')
- if(cents(counted)===null)return toast('Digite o dinheiro contado na gaveta.')
- modal('Encerrar este turno?',row('Esperado',money(z.expected))+row('Contado',money(cents(counted)))+note(difference(s,z))+note('Após encerrar, este turno ficará disponível apenas para consulta.'),'Confirmar fechamento',()=>{s.actual=cents(counted);s.closed=Date.now();save()})
+ if(cents(counted)===null)return toast('Digite o valor encontrado na gaveta.')
+ modal('Encerrar este turno?',row('Valor previsto na gaveta',money(z.expected))+row('Valor encontrado na gaveta',money(cents(counted)))+note(difference(s,z))+note('Após encerrar, este turno ficará disponível apenas para consulta.'),'Confirmar fechamento',()=>{s.actual=cents(counted);s.closed=Date.now();save()})
  },
  reset:()=>modal('Reiniciar demonstração?',note('Isso apaga todos os pedidos, turnos, movimentos e personalizações deste navegador. Exporte antes de prosseguir.')+input('Digite REINICIAR para confirmar','confirmReset','','text',12),'Reiniciar',()=>{
  if(value('confirmReset')!=='REINICIAR')return 'Confirmação incorreta.'
@@ -639,7 +639,7 @@ $('lesson').onclick=()=>{
  if(tab===7)return $('showCosts').click()
  const s=tab===6?selectedShift():current(),z=stats(s)
  const {n,total,qty,avg,expense,paid,add,out,expected,net,cost}=z
- const gross=['Vendas',money(total)],orders=['Pedidos',n],cups=['Copos',qty],fund=['Fundo inicial',money(s.fund)],coins=['Dinheiro',money(paid[1])],drawer=['Esperado',money(expected)],spending=['Despesas',money(expense)]
+ const gross=['Vendas',money(total)],orders=['Pedidos',n],cups=['Copos',qty],fund=['Fundo inicial',money(s.fund)],coins=['Dinheiro',money(paid[1])],drawer=['Valor previsto na gaveta',money(expected)],spending=['Despesas',money(expense)]
  const stock=[['Itens cadastrados',db.items.length],['Precisam de reposição',low().length]]
  const sales=[gross,orders,cups],payments=methods.map((x,i)=>[x,money(paid[i])])
  const changes=[['Reforços',money(add)],['Sangrias',money(out)],spending]
@@ -673,7 +673,7 @@ $('lesson').onclick=()=>{
  ['Acompanhe o dinheiro físico','Esta aba registra o que entra ou sai da gaveta, além das vendas. Pix e cartão aparecem no fechamento, sem alterar o dinheiro contado.','As opções ficam disponíveis apenas no turno aberto. Confira os valores antes de confirmar.',[fund,coins,drawer]],
  ['Despesa ou sangria?','Despesa é um gasto pago em dinheiro, como a compra de material de limpeza. Sangria é uma retirada para guardar dinheiro em outro local.','Ambas reduzem a gaveta. Só a despesa reduz o resultado estimado. Evite lançar de novo um custo já incluído no produto.',[spending,['Sangrias',money(out)]]],
  ['Reforce o troco','Um reforço coloca dinheiro na gaveta durante o turno, por exemplo, quando faltam notas pequenas.','O reforço aumenta o saldo disponível sem aumentar as vendas. Use a descrição para registrar o motivo.',changes],
- ['Revise antes de fechar','Fundo inicial mais vendas em dinheiro e reforços, menos despesas e sangrias, resulta no saldo esperado.','O histórico guarda os lançamentos. A conferência com as notas e moedas é feita em Fechamento.',[fund,coins,drawer]]
+ ['Revise antes de fechar','Fundo inicial mais vendas em dinheiro e reforços, menos despesas e sangrias, resulta no valor previsto na gaveta.','O histórico guarda os lançamentos. A conferência com as notas e moedas é feita em Fechamento.',[fund,coins,drawer]]
  ],[
  ['Confira o turno certo','Selecione o período pelo horário de abertura. Turnos encerrados ficam disponíveis para consulta e exportação.','Ao abrir um novo turno, as vendas recomeçam em zero e o estoque mantém os saldos.',[['Início',stamp(s.at)],['Estado',s.closed?'Encerrado':'Aberto']]],
  ['Quanto foi vendido?','O faturamento reúne vendas finalizadas já com os descontos. Pedidos cancelados não entram no total.','O valor inclui todos os meios de pagamento. Ainda é preciso descontar os custos para estimar o resultado.',[...payments,gross]],
@@ -682,7 +682,7 @@ $('lesson').onclick=()=>{
  ['Confira os pagamentos','Compare os valores de cartão e Pix com os respectivos extratos. As barras mostram a participação de cada meio.','Apenas as vendas em dinheiro aumentam o saldo da gaveta.',payments],
  ['Fundo inicial e movimentos','O fundo inicial é a quantia reservada para troco. No turno aberto, use Editar para corrigir esse valor.','Some os reforços e desconte as sangrias e despesas. Consulte os motivos em Financeiro.',[fund,...changes]],
  ['Quanto deve estar na gaveta?','O troco já foi descontado das vendas em dinheiro. Se o cliente deu R$ 20 e recebeu R$ 0,50, entram R$ 19,50.',money(s.fund)+' + '+money(paid[1])+' + '+money(add)+' − '+money(out+expense)+' = '+money(expected),[fund,coins,drawer]],
- ['O caixa bateu?','Conte notas e moedas, incluindo o fundo inicial, e informe o valor em Dinheiro contado.','Se houver diferença, confira os pedidos, as formas de pagamento e os lançamentos antes de encerrar.',[drawer,['Contado',s.closed?money(s.actual):cents(counted)===null?'Pendente':money(cents(counted))],['Conferência',difference(s,z)]]],
+ ['O caixa bateu?','Conte notas e moedas, incluindo o fundo inicial, e informe o valor em Valor encontrado na gaveta.','Se houver diferença, confira os pedidos, as formas de pagamento e os lançamentos antes de encerrar.',[drawer,['Valor encontrado na gaveta',s.closed?money(s.actual):cents(counted)===null?'Pendente':money(cents(counted))],['Conferência',difference(s,z)]]],
  ['Revise os comprovantes','Selecione um pedido para consultar os itens, o horário e o pagamento. Também é possível imprimir.','Durante o turno, resolva pedidos pendentes na aba Pedidos. O fechamento exige carrinho vazio e fila concluída.',[['Pendentes',z.pending.length],['Cancelados',s.orders.filter(o=>o.void).length]]],
  ['Encerrar e exportar','Confirme a contagem e encerre o turno. Os valores ficam bloqueados para edição. Abra um novo turno quando retomar o atendimento.','Baixar CSV exporta vendas e movimentos para uma planilha. Os registros permanecem neste navegador até serem apagados.',[gross,drawer,['Estado',s.closed?'Encerrado':'Aberto']]]
  ]]
