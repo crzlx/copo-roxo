@@ -217,17 +217,34 @@ main{padding-bottom:66px}
 #view>*{animation:none}
 .metrics{align-items:stretch}
 @media(min-width:1001px){
- #rail,main{transition:padding-left .27s ease,width .27s ease}
- #rail{overflow-x:hidden}
- .folded #rail{width:76px;padding-inline:10px}
+ /* Keep the nav geometry stable while its text is revealed. */
+ #rail{--label:130px;--slide:.25s cubic-bezier(.35,0,.2,1);overflow-x:hidden;scrollbar-width:thin;padding-inline:10px;transition:width var(--slide)}
+ main{transition:padding-left .25s cubic-bezier(.35,0,.2,1)}
+ .folded #rail{width:76px}
  .folded main{padding-left:calc(76px + 3vw)}
- .folded #rail span,.folded #identity,.folded #saveInfo{display:none}
- .folded #brandRow,.folded #rail button{justify-content:center}
- .folded #rail #tabs button{height:48px}
- .folded #tabs em{position:absolute;top:0;right:0;font-size:10px;padding:1px 4px;background:#b969ea;color:white;line-height:1.4}
+ #brandRow{position:relative;min-height:44px;justify-content:flex-end}
+ #identity{position:absolute;left:0;width:calc(var(--label) + 24px);padding:0;pointer-events:none}
+ #storeName{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:17px}
+ #rail #fold{z-index:1;margin-right:0;transition:margin-right var(--slide),background .18s}
+ .folded #rail #fold{margin-right:9px}
+ #tabs{grid-template-columns:minmax(0,1fr)}
+ #rail #tabs button,#rail #lesson,#rail #config{justify-content:flex-start;gap:9px;min-height:46px;height:46px;padding:0 0 0 16px;overflow:hidden}
+ #rail button>span{flex:0 0 var(--label);line-height:1.18}
+ #rail #tabs button[data-id="2"]>span{flex-basis:76px}
+ #saveInfo{width:154px}
+ #identity,#rail button>span,#saveInfo{transition:opacity .13s ease .11s,translate .21s ease .05s}
+ .folded #identity,.folded #rail button>span,.folded #saveInfo{opacity:0;translate:-8px 0;transition:opacity .075s,translate .12s}
+ #tabs em{position:absolute;top:12px;right:10px;line-height:18px;transition:top var(--slide),right var(--slide),font-size var(--slide),padding var(--slide),background var(--slide)}
+ .folded #tabs em{top:0;right:0;font-size:10px;padding:0 3px;line-height:15px;background:#8932ba;color:white}
  .folded #tabs button.on em{background:#44136e;color:white}
  #rail #tabs button:not(.on):hover svg{transform:scale(1.12) rotate(-5deg)}
  #tabs svg{transition:transform .2s}
+}
+@media(min-width:1001px) and (max-width:1150px){
+ #rail{--label:102px}
+ #identity svg{width:28px}
+ #rail #tabs button,#rail #lesson,#rail #config{padding-left:14px;gap:7px}
+ #storeName{font-size:15px}
 }
 @media(max-height:740px) and (min-width:1001px){#rail{gap:10px}#rail #tabs button{padding-block:8px}#tabs{gap:3px}}
 @media(max-width:1000px){
@@ -238,8 +255,8 @@ main{padding-bottom:66px}
  #rail #lesson{grid-area:1/2;padding:8px;font-size:12px;gap:4px}
  #rail #tabs button{padding-block:8px}
  #rail #config{padding:8px}
- .folded #tabs{display:none}
- #tabs{grid-row:2}
+ #tabs{grid-row:2;max-height:150px;overflow:hidden;transition:max-height .22s ease,opacity .16s ease,visibility 0s}
+ .folded #tabs{max-height:0;opacity:0;visibility:hidden;padding-block:0;transition:max-height .22s ease,opacity .1s,visibility 0s .22s}
  #rail #fold{order:0}
  #rail #config .ico{display:none}
 }
@@ -645,7 +662,7 @@ function pos(){
  const opts=db.items.filter(x=>x.active)
  if(size!==null&&(!item(size).active||!available(size)))size=null
  if(size===null)extras.clear()
- const cs=opts.filter(x=>!x.extra).sort((a,b)=>(parseInt(a.name)||9999)-(parseInt(b.name)||9999)),xs=opts.filter(x=>x.extra)
+ const cs=opts.filter(x=>!x.extra).sort((a,b)=>volume(a)-volume(b)),xs=opts.filter(x=>x.extra)
  return `<div class="pos"><article><div class="between"><h2>Monte seu açaí</h2>${button('▷ Pedido de exemplo','example','','soft',cart.length>0)}</div>
  <h3><i>1</i> Tamanho</h3><div class="choices cups">${cs.map((x,i)=>button(draw(i)+'<b>'+esc(x.name)+'</b><span>'+money(x.v)+'</span>'+(available(x.id)?'':'<small>Esgotado</small>'),'size',x.id,x.id===size?'chosen':'',!available(x.id))).join('')||blank('Ative um tamanho no cardápio.')}</div>
  <h3><i>2</i> Adicionais por copo</h3><div class="choices">${xs.map(x=>button('<span class="fruit">'+(x.emoji||['🍌','🥣','🥛','🍓','🥜','🍯'][x.id-3]||'＋')+'</span><b>'+esc(x.name)+'</b><small>'+(available(x.id)?'+ '+money(x.v):'Esgotado')+'</small>','extra',x.id,extras.has(x.id)?'chosen':'',size===null||!available(x.id))).join('')}</div>
@@ -689,7 +706,7 @@ function queues(){
  }).join('')||box('Nenhum pedido',note('Nenhum pedido neste filtro.')+(all.length?button('Mostrar todos','filter',-1):button('Ir ao caixa','nav',0))))+'</div>'
 }
 function menu(){
- return '<div class="between bar"><p>Preços por unidade · Alterações valem para novos pedidos.</p>'+button('+ Cadastrar item','edit',-1,'primary')+'</div><div class="two">'+[false,true].map(extra=>box(extra?'Adicionais':'Tamanhos de açaí',db.items.filter(x=>x.extra===extra).sort((a,b)=>extra?0:(parseInt(a.name)||9999)-(parseInt(b.name)||9999)).map(x=>row(esc(x.name)+(x.active?'':' · Pausado')+'<small>Custo '+money(x.c+x.pack)+'</small>',money(x.v)+' '+button('Editar','edit',x.id))).join(''))).join('')+'</div>'
+ return '<div class="between bar"><p>Preços por unidade · Alterações valem para novos pedidos.</p>'+button('+ Cadastrar item','edit',-1,'primary')+'</div><div class="two">'+[false,true].map(extra=>box(extra?'Adicionais':'Tamanhos de açaí',db.items.filter(x=>x.extra===extra).sort((a,b)=>extra?0:volume(a)-volume(b)).map(x=>row(esc(x.name)+(x.active?'':' · Pausado')+'<small>Custo '+money(x.c+x.pack)+'</small>',money(x.v)+' '+button('Editar','edit',x.id))).join(''))).join('')+'</div>'
 }
 function edit(i){
  if(cart.length)return toast('Conclua ou remova o pedido em aberto antes de editar.')
@@ -746,10 +763,13 @@ function download(index=0,prior=null){
  if(s.closed)data.push([stamp(s.closed),'Valor encontrado na gaveta','','','Dinheiro',dec(s.actual)])
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(x=>x.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=prior?'Copo-Roxo-leve-anterior.csv':'Copo-Roxo-turno-'+(db.shifts.indexOf(s)+1)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
+const volume=x=>x.name==='1L'?1000:parseInt(x.name)||9999
 function completeMenu(){
+ for(const x of db.items)if(!x.extra&&x.name==='1000 ml')x.name='1L'
+ for(const s of db.shifts)for(const o of s.orders)for(const r of o.rows)if(r.name==='1000 ml')r.name='1L'
  if(db.menuExpanded)return
  const defaults=[
- ['200 ml',900,310,65,24],['400 ml',1500,530,80,30],['1000 ml',3200,1250,120,18],
+ ['200 ml',900,310,65,24],['400 ml',1500,530,80,30],['1L',3200,1250,120,18],
  ['Creme de avelã',400,185,0,22,'🍫'],['Manga',200,95,0,24,'🥭'],['Coco ralado',150,60,0,36,'🥥'],
  ['Mel',150,55,0,26,'🍯'],['Gotas de chocolate',250,115,0,32,'🍪'],['Uva',250,130,0,20,'🍇']]
  for(const [name,v,c,pack,left,emoji] of defaults){
@@ -800,7 +820,7 @@ function rushDay(){
 function switchDemo(on){
  if(cart.length)return toast('Finalize ou remova os itens do pedido aberto antes de trocar de turno.')
  const u=new URL(location.href)
- u.search='?v=turnos-10b'
+ u.search='?v=menu-10c'
  if(on)u.searchParams.set('turno',demos[on]);else u.searchParams.delete('turno')
  location.href=u.href
 }
