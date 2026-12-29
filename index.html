@@ -183,6 +183,26 @@ progress::-webkit-progress-bar{background:#efe9f5}progress::-webkit-progress-val
 @media print{#paper,#paper *{color:black!important;overflow-wrap:anywhere}#paper small{font-size:14px}#modal{margin:0!important}}
 #rushInfo{background:#eee2ff;color:#39184e;padding:14px 18px;margin-bottom:18px;border-radius:16px;gap:10px;flex-wrap:wrap;font-size:14px}#rushInfo button{color:#fff;background:#56238b}.banner button{max-width:100%}
 .demoList{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:white;margin-top:14px;padding:14px 18px;border:1px solid var(--line);border-radius:18px}.demoList b{margin-right:auto}.demoList button.chosen:disabled{background:#48206b;color:white;opacity:1}@media(max-width:720px){.demoList>*{width:100%}}
+.cards.orders{align-items:stretch;grid-auto-rows:1fr;grid-template-columns:repeat(auto-fill,minmax(min(100%,305px),1fr))}
+.orders .saleCard{display:flex;flex-direction:column;cursor:pointer;padding:20px;position:relative;transition:box-shadow .18s,border-color .18s,transform .18s;--tone:#883bce}
+.saleCard.status1{--tone:#dc901b}.saleCard.status2{--tone:#0e936d}.saleCard.status3{--tone:#70947d}.saleCard.status4{--tone:#c93e60}
+.saleCard:hover,.saleCard:focus-within{border-color:var(--tone);box-shadow:0 8px 24px #38205217;transform:translateY(-2px)}
+.saleCard h2{font-size:20px;border-left:4px solid var(--tone);padding-left:10px}
+.saleCard h2 small{display:inline;font-weight:500}
+.saleCard .route{font-size:13px;color:var(--muted);margin:6px 0 4px 14px}
+.saleCard .data{padding:10px 0;font-size:14px}
+.saleCard .contents{flex:1}
+.saleCard .note{background:#f6f2fb;color:#5b3e72;border-radius:9px;padding:6px 10px;margin:8px 0}
+.saleCard .summaryPay .data{border:0;padding:3px 0}
+.summaryPay{padding:10px 0}
+.summaryPay .data:last-child b{font-size:18px}
+.status4 .summaryPay b{text-decoration:line-through}
+.saleCard .orderActions{display:flex;flex-wrap:wrap;gap:6px}
+.orderActions button{flex:1 1 auto;padding:10px 8px;font-size:13px}
+.orders .state2{background:#c5f7e9;color:#005440}
+.orders .state3{background:#edf3ef;color:#446451}
+@media(max-width:430px){.saleCard .orderActions .primary{flex-basis:100%}.orders .saleCard{padding:16px}}
+@media(prefers-reduced-motion:reduce){.saleCard:hover,.saleCard:focus-within{transform:none}}
 </style></head><body><aside id="rail"><div id="identity"><svg width="38" height="42" viewBox="0 0 32 36" aria-hidden="true"><path d="M5 13h22l-3 18q0 3-4 3h-8q-4 0-4-3Z" fill="#cb93ff"/><path stroke="#cf96ff" stroke-width="3" d="M6 12h20M17 11l5-9h7" fill="none" stroke-linecap="round"/><path fill="#ceff84" d="M15 10Q4 10 5 1q10 0 10 9"/></svg><b id="storeName"></b></div>
 <nav id="tabs" aria-label="Navegação principal"></nav>
 <div class="foot"><button id="config">Minha loja</button><small id="saveInfo"></small></div></aside>
@@ -489,9 +509,22 @@ function dashboard(){
  '<div class="two">'+box('Vendas por pagamento',paymentBars(z)+button('Conferir gaveta','nav',6))+box('Saída por tamanho',top.map(([n,q])=>progress(esc(n),q,z.qty,q+' un.')).join('')+button('Ver estoque','nav',4))+box('Vendas por canal',byChannel(z).map(([n,v])=>progress(n,v,z.total,money(v))).join(''))+box('Adicionais mais pedidos',extraSales(z).slice(0,5).map(([n,q])=>progress(esc(n),q,z.qty,q+' porç'+(q===1?'ão':'ões'))).join('')||blank('As porções vendidas aparecerão aqui.'))+box('Resultado estimado',row('Vendas',money(z.total))+row('Custo dos produtos',money(z.cost))+row('Despesas pagas',money(z.expense))+row('Saldo estimado',money(z.net))+note('Antes das demais despesas e taxas da loja.'))+box('Reposição sugerida',low().map(x=>row(esc(x.name),x.left+' un.')).join('')||blank('Nenhum alerta ativo.'))+'</div>'
 }
 function queues(){
- const z=stats(),all=current().orders.slice().reverse()
- return '<div class="flex filters">'+['Todos',...stages,'Cancelados'].map((v,i)=>button(v+' · '+all.filter(x=>!i||(x.void?5:x.stage+1)===i).length,'filter',i-1,filter===i-1?'chosen':'')).join('')+'</div><div class="cards">'+
- (all.filter(o=>filter===-1||(o.void?4:o.stage)===filter).map(o=>box(num(o.id)+' · '+clock(o.at),'<span class="chip state'+(o.void?4:o.stage)+'">'+(o.void?'Cancelado':stages[o.stage])+'</span> '+channels[o.channel]+orderLines(o)+note(esc(o.memo))+row(methods[o.method],money(o.v))+button('Detalhes','receipt',o.id)+(!o.void?button('Comanda','slip',o.id):'')+(!o.void&&o.stage<3?button(['Preparar','Marcar pronto','Entregar'][o.stage],'advance',o.id,'primary'):''))).join('')||box('Fila livre',note('Nenhum pedido neste filtro.')+button('Ir ao caixa','nav',0)))+'</div>'
+ const all=current().orders.slice().reverse()
+ const match=(o,i)=>i===-1||(i===5?!o.void&&o.stage<3:(o.void?4:o.stage)===i)
+ const filters=[['Todos',-1],['Na fila',5],...stages.map((v,i)=>[v,i]),['Cancelados',4]]
+ return '<div class="flex filters">'+filters.map(([v,i])=>button(v+' · '+all.filter(o=>match(o,i)).length,'filter',i,filter===i?'chosen':'')).join('')+'</div><div class="cards orders">'+
+ (all.filter(o=>match(o,filter)).map(o=>{
+ const state=o.void?4:o.stage,open=state<3
+ return `<article class="saleCard status${state}" data-sale="${o.id}">
+ <div class="between"><h2>${num(o.id)} <small>· ${clock(o.at)}</small></h2><span class="chip state${state}">${o.void?'Cancelado':stages[state]}</span></div>
+ <div class="route">${channels[o.channel]} · ${count(o.rows)} ${count(o.rows)===1?'copo':'copos'}</div>
+ <div class="contents">${orderLines({rows:o.rows.slice(0,2)})}
+ ${o.rows.length>2?'<small>+ '+(o.rows.length-2)+' combinações em Detalhes</small>':''}
+ ${o.memo?note(esc(o.memo)):''}</div>
+ <div class="summaryPay">${o.off?row('Desconto','− '+money(o.off)):''}${row(methods[o.method],money(o.v))}</div>
+ <div class="orderActions">${button('Detalhes','receipt',o.id)}${!o.void?button('Comanda','slip',o.id):''}
+ ${open?button(['Preparar →','Marcar pronto','Entregar ✓'][state],'advance',o.id,'primary'):''}</div></article>`
+ }).join('')||box('Nenhum pedido',note('Nenhum pedido neste filtro.')+(all.length?button('Mostrar todos','filter',-1):button('Ir ao caixa','nav',0))))+'</div>'
 }
 function menu(){
  return '<div class="between bar"><p>Preços por unidade · Alterações valem para novos pedidos.</p>'+button('+ Cadastrar item','edit',-1,'primary')+'</div><div class="two">'+[false,true].map(extra=>box(extra?'Adicionais':'Tamanhos de açaí',db.items.filter(x=>x.extra===extra).map(x=>row(esc(x.name)+(x.active?'':' · Pausado')+'<small>Custo '+money(x.c+x.pack)+'</small>',money(x.v)+' '+button('Editar','edit',x.id))).join(''))).join('')+'</div>'
@@ -654,7 +687,12 @@ const actions={
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-op]')
- if(!b||b.disabled)return
+ if(!b){
+ const card=e.target.closest('[data-sale]')
+ if(card&&!window.getSelection()?.toString())actions.receipt(+card.dataset.sale)
+ return
+ }
+ if(b.disabled)return
  if(blocked)return toast('Recarregue a página.')
  actions[b.dataset.op](Number(b.dataset.id))
 })
@@ -671,7 +709,7 @@ function render(){
  $('rushInfo').innerHTML=rush?'<div><b>'+names[rush]+' · dados separados da loja</b><br>'+['','Acompanhe uma venda e confira o troco.','Confira descontos, despesas e um cancelamento.','Veja a fila de preparo, as reposições e os cancelamentos.'][rush]+'</div>'+button('Voltar à loja','back'):''
  $('storeName').textContent=db.name
  $('saveInfo').textContent=local?'Dados neste navegador':'Sessão temporária'
- $('tabs').innerHTML=tabs.map((x,i)=>button(icon(i)+(i===7&&innerWidth<=1000?'Custos':x)+(i===2&&stats().pending.length?'<em>'+stats().pending.length+'</em>':''),'nav',i,tab===i?'on':'')).join('')
+ $('tabs').innerHTML=tabs.map((x,i)=>button(icon(i)+(i===7&&innerWidth<=1000?'Custos':x)+(i===2?'<em title="Total de pedidos do turno, incluindo cancelados">'+current().orders.length+'</em>':''),'nav',i,tab===i?'on':'')).join('')
  $('heading').textContent=tabs[tab]
  $('date').textContent='DEMONSTRAÇÃO  /  '+new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'}).toUpperCase()
  $('badge').textContent=current().closed?'Turno encerrado':'Turno aberto'
@@ -703,7 +741,7 @@ $('lesson').onclick=()=>{
  ['Quanto sobrou até agora?','O saldo estimado desconta das vendas o custo dos produtos e as despesas pagas pela gaveta.','Outras despesas, perdas e taxas não registradas ficam de fora. O valor é uma estimativa parcial.',[gross,['Custo dos produtos',money(cost)],spending,['Saldo estimado',money(net)]]],
  ['Antecipe a reposição','A lista de reposição mostra itens disponíveis cujo estoque atingiu o mínimo cadastrado.','Abra Estoque para lançar uma entrada. Em Cardápio, defina um limite diferente para cada produto.',stock]
  ],[
- ['Da venda à entrega','Todo pedido finalizado recebe um número e um horário. O cartão mostra as porções, adicionais e a observação do balcão.','Filtre por etapa. Em Comanda, imprima a lista de preparo sem preços. Em Detalhes, consulte o comprovante com valores.',[orders,['Na fila',z.pending.length]]],
+ ['Da venda à entrega','Todo pedido finalizado recebe um número e um horário. O cartão mostra as porções, adicionais e a observação do balcão.','O menu conta todos os pedidos do turno, inclusive cancelados. Na fila reúne recebidos, em preparo e prontos. Toque no cartão para ver valores ou em Comanda para imprimir sem preços.',[['Total do turno',s.orders.length],['Na fila',z.pending.length]]],
  ['Avance uma etapa por vez','Preparar indica que a montagem começou. Marcar pronto avisa que o copo está aguardando retirada. Entregar conclui o atendimento.','O estoque já foi descontado no caixa. Avançar etapas não baixa os produtos novamente.',stages.map((k,i)=>[k,z.orders.filter(x=>x.stage===i).length])],
  ['Corrija uma venda','Em Detalhes, é possível imprimir o comprovante ou cancelar a venda do turno aberto. O cancelamento sai dos totais, mas fica no histórico.','Devolva porções ao estoque só se ainda puderem ser usadas. A demonstração não faz estorno bancário.',[['Cancelados',s.orders.filter(o=>o.void).length],gross]]
  ],[
