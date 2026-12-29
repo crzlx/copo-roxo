@@ -916,7 +916,7 @@ function rushDay(){
 function switchDemo(on){
  if(cart.length)return toast('Finalize ou remova os itens do pedido aberto antes de trocar de turno.')
  const u=new URL(location.href)
- u.search='?v=slides-10e'
+ u.search='?v=capitulos-11'
  if(on)u.searchParams.set('turno',demos[on]);else u.searchParams.delete('turno')
  location.href=u.href
 }
