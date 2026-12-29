@@ -218,8 +218,8 @@ main{padding-bottom:66px}
 .metrics{align-items:stretch}
 @media(min-width:1001px){
  /* Keep the nav geometry stable while its text is revealed. */
- #rail{--label:130px;--slide:.25s cubic-bezier(.35,0,.2,1);overflow-x:hidden;scrollbar-width:thin;padding-inline:10px;transition:width var(--slide)}
- main{transition:padding-left .25s cubic-bezier(.35,0,.2,1)}
+ #rail{--label:130px;--slide:.36s cubic-bezier(.35,0,.2,1);overflow-x:hidden;scrollbar-width:thin;padding-inline:10px;transition:width var(--slide)}
+ main{transition:padding-left .36s cubic-bezier(.35,0,.2,1)}
  .folded #rail{width:76px}
  .folded main{padding-left:calc(76px + 3vw)}
  #brandRow{position:relative;min-height:44px;justify-content:flex-end}
@@ -232,8 +232,8 @@ main{padding-bottom:66px}
  #rail button>span{flex:0 0 var(--label);line-height:1.18}
  #rail #tabs button[data-id="2"]>span{flex-basis:76px}
  #saveInfo{width:154px}
- #identity,#rail button>span,#saveInfo{transition:opacity .13s ease .11s,translate .21s ease .05s}
- .folded #identity,.folded #rail button>span,.folded #saveInfo{opacity:0;translate:-8px 0;transition:opacity .075s,translate .12s}
+ #identity,#rail button>span,#saveInfo{transition:opacity .19s ease .14s,translate .28s ease .08s}
+ .folded #identity,.folded #rail button>span,.folded #saveInfo{opacity:0;translate:-8px 0;transition:opacity .12s,translate .19s}
  #tabs em{position:absolute;top:12px;right:10px;line-height:18px;transition:top var(--slide),right var(--slide),font-size var(--slide),padding var(--slide),background var(--slide)}
  .folded #tabs em{top:0;right:0;font-size:10px;padding:0 3px;line-height:15px;background:#8932ba;color:white}
  .folded #tabs button.on em{background:#44136e;color:white}
@@ -255,8 +255,8 @@ main{padding-bottom:66px}
  #rail #lesson{grid-area:1/2;padding:8px;font-size:12px;gap:4px}
  #rail #tabs button{padding-block:8px}
  #rail #config{padding:8px}
- #tabs{grid-row:2;max-height:150px;overflow:hidden;transition:max-height .22s ease,opacity .16s ease,visibility 0s}
- .folded #tabs{max-height:0;opacity:0;visibility:hidden;padding-block:0;transition:max-height .22s ease,opacity .1s,visibility 0s .22s}
+ #tabs{grid-row:2;max-height:150px;overflow:hidden;transition:max-height .32s ease,opacity .16s ease,visibility 0s}
+ .folded #tabs{max-height:0;opacity:0;visibility:hidden;padding-block:0;transition:max-height .32s ease,opacity .1s,visibility 0s .32s}
  #rail #fold{order:0}
  #rail #config .ico{display:none}
 }
@@ -287,10 +287,12 @@ main{padding-bottom:66px}
 #tracker{gap:3px}
 #panel section{min-width:0}
 @media(max-width:700px){#deck .slides>.between:first-child b{display:none}#chapter{margin:0;max-width:68%;font-size:13px}#tracker{gap:2px}#deck .slides>.between button{font-size:12px;padding:9px}}
-#ask{position:fixed;bottom:18px;right:18px;background:linear-gradient(130deg,#7738bb,#35104b);color:white;border:1px solid #ffffff59;border-radius:32px;box-shadow:0 5px 18px #35104b40,0 0 0 4px #ede2fa99;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;z-index:4}
+#ask{position:fixed;bottom:18px;right:9px;background:linear-gradient(130deg,#7738bb,#35104b);color:white;border:1px solid #ffffff59;border-radius:32px;box-shadow:0 5px 18px #35104b40,0 0 0 4px #ede2fa99;display:flex;align-items:center;justify-content:center;gap:0;padding:12px;z-index:4}
 #ask svg{width:24px;height:24px;color:#d9ffa0;transition:transform .45s}
-#ask:hover svg{transform:rotate(92deg) scale(1.15)}
-#ask:hover{transform:translateY(-4px)}
+#ask span{display:block;width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:width .46s cubic-bezier(.33,.08,.26,1),opacity .26s ease,padding-left .46s ease}
+#ask:is(:hover,:focus-visible) span{width:6.1em;opacity:1;padding-left:9px;transition-delay:0s,.09s,0s}
+#ask:is(:hover,:focus-visible) svg{transform:rotate(92deg) scale(1.15)}
+#ask:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:0 8px 25px #35104b56,0 0 0 5px #dcc3ff80}
 #helper{border:0;border-radius:24px;background:white;color:var(--plum);padding:0;width:min(408px,96vw);max-width:96vw;max-height:92dvh;margin:auto 18px 18px auto;box-shadow:0 16px 68px #32104744}
 #helper[open]{display:flex;flex-direction:column}
 #helper::backdrop{background:#1b0c302a;backdrop-filter:none}
@@ -309,9 +311,7 @@ main{padding-bottom:66px}
 #prompt input{margin:0;font-size:15px}
 #prompt button{font-size:19px;background:var(--violet);color:white}
 #helper>small{text-align:center;padding:0 8px 16px;font-size:11px}
-@media(max-width:1000px){#ask span{display:none}#ask{padding:11px;right:9px;bottom:12px}#helper{margin:auto 2vw 2vw auto}#toast{bottom:74px}}
-body:has(.pos) #ask span{display:none}
-body:has(.pos) #ask{padding:10px;right:5px}
+@media(max-width:1000px){#ask{padding:11px}#helper{margin:auto 2vw 2vw auto}#toast{bottom:74px}}
 
 .party{pointer-events:none;position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:20}
 .party.mini{position:fixed}
@@ -325,8 +325,8 @@ body:has(.pos) #ask{padding:10px;right:5px}
  .banner{overflow:hidden}
  .choices button:hover:enabled .fruit{transform:scale(1.18) rotate(-8deg)}
  .pos .fruit{transition:transform .2s}
- #panel section{animation:reveal .32s ease-out}
- #modal[open],#helper[open]{animation:floatup .27s ease-out}
+ #panel section{animation:reveal .4s cubic-bezier(.2,.7,.25,1)}
+ #modal[open]{animation:floatup .38s cubic-bezier(.2,.7,.25,1)}
  #toast:not([hidden]){animation:floatup .2s ease-out}
  @keyframes reveal{from{translate:16px 0;opacity:.15}}
  @keyframes floatup{from{translate:0 12px;opacity:0}}
@@ -337,9 +337,6 @@ body:has(.pos) #ask{padding:10px;right:5px}
 
 @media(min-width:1001px){
  main{padding-right:max(68px,4.2vw)}
- body #ask,body:has(.pos) #ask{right:9px;padding:12px}
- #ask span{display:none}
- #ask:is(:hover,:focus-visible) span{display:inline}
  #rail{gap:14px}
  .two:has(progress){align-items:stretch}
 }
@@ -360,6 +357,20 @@ body:has(.pos) #ask{padding:10px;right:5px}
  #helper{margin-bottom:4px}
 }
 .shortLabel{display:none}@media(max-width:1000px){.wideLabel{display:none}.shortLabel{display:inline}}
+
+#helper[open]{animation:none;transform-origin:96% 100%}
+@media(prefers-reduced-motion:no-preference){
+ #ask{transition:opacity .22s,transform .34s cubic-bezier(.22,.72,.2,1),box-shadow .34s}
+ body:has(#helper[open]) #ask{opacity:0;transform:translateY(5px) scale(.85)}
+ #helper[open]{opacity:0;transform:translate3d(0,32px,0) scale(.93);transition:transform .31s cubic-bezier(.4,0,.6,1),opacity .26s ease-in}
+ #helper[open].shown{opacity:1;transform:none;transition:transform .5s cubic-bezier(.18,.77,.24,1),opacity .34s ease-out}
+ #helper::backdrop{background:transparent;transition:background-color .3s ease}
+ #helper.shown::backdrop{background:#1b0c302a}
+ #helper.shown #questions,#helper.shown #prompt{animation:floatup .38s .09s backwards}
+ #helper.shown #prompt{animation-delay:.14s}
+ #panel section{animation-duration:.4s}
+ #fold svg{transition-duration:.36s}
+}
 </style></head><body><aside id="rail"><div id="brandRow"><div id="identity"><svg width="38" height="42" viewBox="0 0 32 36" aria-hidden="true"><path d="M5 13h22l-3 18q0 3-4 3h-8q-4 0-4-3Z" fill="#cb93ff"/><path stroke="#cf96ff" stroke-width="3" d="M6 12h20M17 11l5-9h7" fill="none" stroke-linecap="round"/><path fill="#ceff84" d="M15 10Q4 10 5 1q10 0 10 9"/></svg><b id="storeName"></b></div>
 <button id="fold" aria-controls="tabs" aria-expanded="true" aria-label="Recolher menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="18" rx="4"/><path d="M9 3v18m8-12-3 3 3 3"/></svg></button></div>
 <nav id="tabs" aria-label="Navegação principal"></nav>
@@ -820,7 +831,7 @@ function rushDay(){
 function switchDemo(on){
  if(cart.length)return toast('Finalize ou remova os itens do pedido aberto antes de trocar de turno.')
  const u=new URL(location.href)
- u.search='?v=menu-10c'
+ u.search='?v=suave-10d'
  if(on)u.searchParams.set('turno',demos[on]);else u.searchParams.delete('turno')
  location.href=u.href
 }
@@ -951,7 +962,7 @@ function pulse(el){motion(el,[{scale:'.94'},{scale:'1.05'},{scale:'1'}],{duratio
 function animateView(){
  if(previousTab!==tab){
  const list=tab===7?[$('acai')]:Array.from(document.querySelectorAll('#view > :not(.pos,.two,.orders,.metrics), #view > :is(.pos,.two,.metrics)>*, .orders>article:nth-child(-n+6)'))
- list.slice(0,12).forEach((el,i)=>motion(el,[{opacity:.15,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:350,delay:Math.min(6,i)*32,fill:'backwards'}))
+ list.slice(0,12).forEach((el,i)=>motion(el,[{opacity:.15,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:420,delay:Math.min(6,i)*36,fill:'backwards'}))
  motion($('heading'),[{opacity:.25,translate:'-8px 0'},{opacity:1,translate:'0 0'}])
  previousTab=tab
  }
@@ -993,12 +1004,12 @@ function say(message,target){
  if(typeof target==='number'){
  const a=document.createElement('button')
  a.textContent='Abrir '+tabs[target]+' →'
- a.onclick=()=>{helper.close();actions.nav(target)}
+ a.onclick=()=>dismissHelper(target)
  el.append(a)
  }
  talk.append(el)
- talk.scrollTop=talk.scrollHeight
- motion(el,[{translate:'0 8px',opacity:0},{translate:'0 0',opacity:1}])
+ talk.scrollTo({top:talk.scrollHeight,behavior:reduced.matches?'instant':'smooth'})
+ motion(el,[{translate:'0 9px',opacity:0},{translate:'0 0',opacity:1}],{duration:380,delay:who==='bot'?90:0,fill:'backwards'})
 }
 const plain=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 function reply(text){
@@ -1057,9 +1068,23 @@ $('ask').onclick=()=>{
  b.textContent=topics[i];b.onclick=()=>reply(topics[i]);$('questions').append(b)
  }
  helper.showModal()
+ // Establish the initial transform before starting the transition.
+ helper.getBoundingClientRect()
+ helper.classList.add('shown')
  say('Olá! Posso consultar os dados do turno atual. Escolha uma pergunta ou escreva a sua.')
 }
-$('hideBot').onclick=()=>helper.close()
+async function dismissHelper(target){
+ if(!helper.open||!helper.classList.contains('shown'))return
+ helper.classList.remove('shown')
+ if(!reduced.matches&&helper.getAnimations){
+ const transitions=helper.getAnimations()
+ if(transitions.length)await Promise.allSettled(transitions.map(a=>a.finished))
+ }
+ helper.close()
+ if(typeof target==='number')actions.nav(target)
+}
+$('hideBot').onclick=()=>dismissHelper()
+helper.oncancel=e=>{e.preventDefault();dismissHelper()}
 $('prompt').onsubmit=e=>{e.preventDefault();reply(value('question'));$('question').value='';$('question').focus()}
 
 $('lesson').onclick=()=>{
