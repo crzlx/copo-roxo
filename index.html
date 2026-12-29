@@ -33,7 +33,7 @@ body:has(#deck[open]){overflow:hidden}
 #deck #after{background:#d5fa96;color:#2e0c47}
 #deck button:disabled{opacity:.35;cursor:default}
 #tracker{display:flex;gap:6px}#tracker i{height:4px;flex:1;background:#ffffff25;border-radius:6px}#tracker i.on{background:#c9f68b}
-#panel{overflow-y:auto;display:flex;touch-action:pan-y}
+#panel{overflow-x:hidden;overflow-y:auto;display:flex;touch-action:pan-y}
 #panel section{width:100%;margin:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:6%;align-items:center;padding:10px 0}
 #panel h2{font-size:clamp(32px,4vw,57px);line-height:1.08;letter-spacing:-.045em;margin:10px 0 24px}
 #panel p{font-size:clamp(17px,1.46vw,22px);line-height:1.5;color:#f1e9fc;margin:12px 0}
@@ -328,7 +328,7 @@ main{padding-bottom:66px}
  #panel section{animation:reveal .4s cubic-bezier(.2,.7,.25,1)}
  #modal[open]{animation:floatup .38s cubic-bezier(.2,.7,.25,1)}
  #toast:not([hidden]){animation:floatup .2s ease-out}
- @keyframes reveal{from{translate:16px 0;opacity:.15}}
+ @keyframes reveal{from{transform:scale(.986);opacity:.15}}
  @keyframes floatup{from{translate:0 12px;opacity:0}}
  @keyframes bob{50%{translate:0 -5px;rotate:-3deg}}
 }
@@ -831,7 +831,7 @@ function rushDay(){
 function switchDemo(on){
  if(cart.length)return toast('Finalize ou remova os itens do pedido aberto antes de trocar de turno.')
  const u=new URL(location.href)
- u.search='?v=suave-10d'
+ u.search='?v=slides-10e'
  if(on)u.searchParams.set('turno',demos[on]);else u.searchParams.delete('turno')
  location.href=u.href
 }
