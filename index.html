@@ -181,11 +181,13 @@ progress::-webkit-progress-bar{background:#efe9f5}progress::-webkit-progress-val
 #paper strong{font-size:22px}
 #paper small{display:block}
 @media print{#paper,#paper *{color:black!important;overflow-wrap:anywhere}#paper small{font-size:14px}#modal{margin:0!important}}
+#rushInfo{background:#eee2ff;color:#39184e;padding:14px 18px;margin-bottom:18px;border-radius:16px;gap:10px;flex-wrap:wrap;font-size:14px}#rushInfo button{color:#fff;background:#56238b}.banner button{max-width:100%}
+.demoList{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:white;margin-top:14px;padding:14px 18px;border:1px solid var(--line);border-radius:18px}.demoList b{margin-right:auto}.demoList button.chosen:disabled{background:#48206b;color:white;opacity:1}@media(max-width:720px){.demoList>*{width:100%}}
 </style></head><body><aside id="rail"><div id="identity"><svg width="38" height="42" viewBox="0 0 32 36" aria-hidden="true"><path d="M5 13h22l-3 18q0 3-4 3h-8q-4 0-4-3Z" fill="#cb93ff"/><path stroke="#cf96ff" stroke-width="3" d="M6 12h20M17 11l5-9h7" fill="none" stroke-linecap="round"/><path fill="#ceff84" d="M15 10Q4 10 5 1q10 0 10 9"/></svg><b id="storeName"></b></div>
 <nav id="tabs" aria-label="Navegação principal"></nav>
 <div class="foot"><button id="config">Minha loja</button><small id="saveInfo"></small></div></aside>
 <main><header class="between"><div><small id="date"></small><h1 id="heading"></h1></div><div class="actions"><span id="badge"></span><button id="lesson">▶ Apresentar</button></div></header>
-<div id="storageWarning" role="alert" hidden></div><div id="view"></div><section id="acai" hidden><p class="note">Exemplos independentes com o cardápio original. Para editar preços e custos da loja, use Cardápio.</p><button hidden id="showCosts"></button>
+<div id="rushInfo" class="between" hidden></div><div id="storageWarning" role="alert" hidden></div><div id="view"></div><section id="acai" hidden><p class="note">Exemplos independentes com o cardápio original. Para editar preços e custos da loja, use Cardápio.</p><button hidden id="showCosts"></button>
 <dialog id="deck" aria-label="Apresentação da referência de custos">
 <div class="slides">
 <div class="between"><b>Copo Roxo &nbsp; / &nbsp; Custos</b><button id="exitDeck">Fechar ×</button></div>
@@ -368,7 +370,8 @@ const methods=['Pix','Dinheiro','Cartão'],stages=['Recebido','Em preparo','Pron
 const tabs=['Caixa','Visão geral','Pedidos','Cardápio','Estoque','Financeiro','Fechamento','Referência de custos']
 const paths=['M3 4h18v13H3zM8 21h8M12 17v4M7 8h5','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M5 4h14v18H5zM9 3h6v4H9zM9 12h6M9 16h4','M4 7h16l-2 14H6zM8 7V5a4 4 0 0 1 8 0v2','M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5','M3 6h17v15H3zM3 6l14-4v4M15 11h6v5h-6z','M4 19V9M12 19V4M20 19v-6','M5 2h14v20H5zM8 6h8M9 11h.1M15 11h.1M9 16h.1M15 16h.1','M3 12l9-9 9 9-9 9zM6 9l3 3 3-3 3 3 3-3M8 16l4-4 4 4','M2 5h20v14H2zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M5 12h.1M19 12h.1','M3 5h18v14H3zM3 10h18M6 15h4','M4 21v-8h16v8M2 12l3-9h14l3 9M9 21v-5h6v5']
 const icon=i=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[i]}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-const key='coporoxo.store.2', shift=(fund=0)=>({fund,at:Date.now(),orders:[],moves:[],closed:0,actual:null})
+const demos=['','leve','medio','pesado'],names=['Loja','Turno leve','Turno médio','Turno pesado'],amounts=[0,4,40,120]
+const rush=Math.max(0,demos.indexOf(new URLSearchParams(location.search).get('turno'))),key='coporoxo.store.2'+(rush?'.'+demos[rush]:''), shift=(fund=0)=>({fund,at:Date.now(),orders:[],moves:[],closed:0,actual:null})
 function fresh(){
  const items=[['300 ml',1200,400,80,45],['500 ml',1800,650,80,60],['700 ml',2400,900,80,30],['Banana',100,80,0,35],['Granola',150,120,0,52],['Leite em pó',200,150,0,30],['Morango',300,170,0,28],['Paçoca',150,65,0,20],['Leite condensado',200,95,0,8]]
  return {name:'Copo Roxo',items:items.map(([name,v,c,pack,left],id)=>({name,id,v,c,pack,left,min:10,active:true,extra:id>=3})),log:[],shifts:[shift()],seq:1}
@@ -391,7 +394,7 @@ function stats(s=current()){
  const paid=methods.map((_,i)=>sum(orders,o=>o.method===i?o.v:0)),[expense,out,add]=moves.map((_,i)=>sum(s.moves,m=>m.type===i?m.v:0))
  return {orders,n,total,qty,cost,paid,avg:n?Math.round(total/n):0,expense,out,add,expected:s.fund+paid[1]-expense-out+add,net:total-cost-expense,pending:orders.filter(o=>o.stage<3)}
 }
-let tab=0,cart=[],size=1,extras=new Set(),units=1,method=0,cash='',channel=0,memo='',discount='',counted='',period=-1,filter=-1,handler,timer
+let tab=rush?1:0,cart=[],size=1,extras=new Set(),units=1,method=0,cash='',channel=0,memo='',discount='',counted='',period=-1,filter=-1,handler,timer
 const value=id=>$(id).value.trim()
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3300)}
 function button(title,op,id='',cls='',off=false){return `<button type="button" data-op="${op}" data-id="${id}" class="${cls}" ${off?'disabled':''}>${title}</button>`}
@@ -425,10 +428,10 @@ function pushLine(){
  extras.clear();units=1;render()
  if(innerWidth<850)$('ticket').scrollIntoView({block:'nearest'})
 }
-function stockChange(id,q,why){item(id).left+=q;db.log.unshift({id,q,why,at:Date.now()})}
+function stockChange(id,q,why,at=Date.now()){item(id).left+=q;db.log.unshift({id,q,why,at})}
 function record(rows,m,paid,off,ch,text,stage=0,at=Date.now()){
  const o={id:db.seq++,rows,method:m,paid,off,channel:ch,memo:text,stage,at,v:linesTotal(rows)-off}
- for(const r of rows)for(const i of r.ids)stockChange(i,-r.n,'Venda '+num(o.id))
+ for(const r of rows)for(const i of r.ids)stockChange(i,-r.n,'Venda '+num(o.id),at)
  current().orders.push(o);counted='';return o
 }
 function validate(){
@@ -481,7 +484,7 @@ const extraSales=z=>db.items.filter(x=>x.extra).map(x=>[x.name,sum(z.orders,o=>s
 const byChannel=z=>channels.map((name,i)=>[name,sum(z.orders,o=>o.channel===i?o.v:0)])
 function dashboard(){
  const z=stats(),top=db.items.filter(x=>!x.extra).map(x=>[x.name,sum(z.orders,o=>sum(o.rows,r=>r.ids[0]===x.id?r.n:0))]).sort((a,b)=>b[1]-a[1])
- return `<div class="banner"><div><small>${current().closed?'TURNO ENCERRADO':'OPERAÇÃO DO TURNO'}</small><h2>${esc(db.name)}</h2><p>${z.pending.length?'Há '+z.pending.length+' pedidos na fila.':'Fila de preparo livre.'} ${low().length?'Itens no limite de estoque: '+low().length+'.':'Estoque acima do mínimo.'}</p>${button('Ver pedidos →','nav',2)}${seedAllowed()?button('Carregar turno de exemplo','seed'):''}</div>${draw(2)}</div>`+
+ return `<div class="banner"><div><small>${current().closed?'TURNO ENCERRADO':'OPERAÇÃO DO TURNO'}</small><h2>${esc(db.name)}</h2><p>${z.pending.length?'Há '+z.pending.length+' pedidos na fila.':'Fila de preparo livre.'} ${low().length?'Itens no limite de estoque: '+low().length+'.':'Estoque acima do mínimo.'}</p>${button('Ver pedidos →','nav',2)}${rush?button('Recomeçar exemplo','reset'):''}</div>${draw(2)}</div><div class="demoList"><b>Turnos de exemplo</b>${[1,2,3].map(i=>button(names[i]+' · '+amounts[i]+' pedidos','scenario',i,rush===i?'chosen':'',rush===i)).join('')}</div>`+
  tiles([['Faturamento',money(z.total)],['Pedidos',z.n],['Copos',z.qty],['Ticket médio',money(z.avg)]])+
  '<div class="two">'+box('Vendas por pagamento',paymentBars(z)+button('Conferir gaveta','nav',6))+box('Saída por tamanho',top.map(([n,q])=>progress(esc(n),q,z.qty,q+' un.')).join('')+button('Ver estoque','nav',4))+box('Vendas por canal',byChannel(z).map(([n,v])=>progress(n,v,z.total,money(v))).join(''))+box('Adicionais mais pedidos',extraSales(z).slice(0,5).map(([n,q])=>progress(esc(n),q,z.qty,q+' porç'+(q===1?'ão':'ões'))).join('')||blank('As porções vendidas aparecerão aqui.'))+box('Resultado estimado',row('Vendas',money(z.total))+row('Custo dos produtos',money(z.cost))+row('Despesas pagas',money(z.expense))+row('Saldo estimado',money(z.net))+note('Antes das demais despesas e taxas da loja.'))+box('Reposição sugerida',low().map(x=>row(esc(x.name),x.left+' un.')).join('')||blank('Nenhum alerta ativo.'))+'</div>'
 }
@@ -548,16 +551,56 @@ function download(){
  if(s.closed)data.push([stamp(s.closed),'Valor encontrado na gaveta','','','Dinheiro',dec(s.actual)])
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(x=>x.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Copo-Roxo-turno-'+(db.shifts.indexOf(s)+1)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-function seedAllowed(){return db.seq===1&&!current().closed&&!cart.length&&!current().moves.length&&db.shifts.length===1&&db.items.length===9&&db.items.every(x=>x.left>=8&&x.active)&&!db.log.length&&!current().fund}
-function seed(){
- if(!seedAllowed())return toast('O exemplo exige um turno inicial sem movimentos e produtos disponíveis.')
- modal('Usar turno de exemplo?',note('Inclui 4 pedidos fictícios, baixa as porções do estoque e define R$ 20 de fundo inicial. Você pode reiniciar a demonstração em Minha loja.'),'Carregar exemplo',()=>{
+function rushDay(){
+ if(rush===1)return light()
+ const now=Date.now(),min=60000
+ db.items.push({id:9,name:'Creme de avelã',extra:true,v:400,c:185,pack:0,left:16,min:5,active:true},{id:10,name:'Kiwi',extra:true,v:250,c:120,pack:0,left:0,min:5,active:false})
+ const combos=[[1,4,3],[0],[2,6,8],[1,5],[0,7],[1,3],[1,4,9],[2,5,7],[1,6],[0,4],[2,8],[1,4,5]]
+ function run(n,start){
+ const s=current()
+ s.at=start;s.fund=10000
+ for(let j=0;j<n;j++){
+ const at=start+Math.floor((j+1)*2.5*min)-min
+ const rows=[newLine(combos[j%12],j%7===0?2:1)]
+ if(j%5===2)rows.push(newLine([0,3],1))
+ const m=[0,1,2,0,2,1,0][j%7],off=j%9===3?250:0,v=linesTotal(rows)-off
+ const move=(type,v,why)=>s.moves.push({type,v,why,at})
+ if(j===6)move(2,5000,'Troco em notas pequenas')
+ if(j===13)move(0,1850,'Material de limpeza')
+ if(j===55||(n===40&&j===30))move(1,20000,'Retirada para o cofre')
+ if(j===88)move(0,3200,'Gelo para o balcão')
+ if(j===115)stockChange(3,-2,'Perda · bananas maduras',at)
+ if(j===116)stockChange(4,-1,'Consumo interno',at)
+ if(j===118)stockChange(1,20,'Reposição · fim da tarde',at)
+ for(const x of db.items){
+ const q=sum(rows,r=>r.ids.includes(x.id)?r.n:0)
+ if(q&&x.left<q)stockChange(x.id,x.extra?15:30,'Reposição',at)
+ }
+ const stage=n===120&&j>=114?Math.floor((119-j)/2):n===40&&j>=37?39-j:3
+ const o=record(rows,m,m===1?Math.ceil(v/1000)*1000:v,off,[0,0,1,2,0][j%5],['Sem colher','','Adicionais separados','','','Caprichar na tampa'][j%6],stage,at)
+ if([22,54,82,112].includes(j)){
+ o.void=true
+ if(j!==54)for(const r of rows)for(const id of r.ids)stockChange(id,r.n,'Cancelamento '+num(o.id),at)
+ }
+ }
+ }
+ run(20,now-1440*min)
+ current().closed=now-1380*min;current().actual=stats().expected-200
+ db.shifts.push(shift())
+ run(amounts[rush],now-amounts[rush]*2.5*min)
+}
+function switchDemo(on){
+ if(cart.length)return toast('Finalize ou remova os itens do pedido aberto antes de trocar de turno.')
+ const u=new URL(location.href)
+ if(on)u.searchParams.set('turno',demos[on]);else u.searchParams.delete('turno')
+ location.href=u.href
+}
+
+function light(){
  current().fund=2000
  ;[[[1,4],1,1,3],[[1],2,0,2],[[2],1,2,1],[[0,3,4],1,0,0]].forEach(([ids,n,m,stage],i)=>{
  const rows=[newLine(ids,n)]
  record(rows,m,linesTotal(rows),0,i%3,'',stage,Date.now())
- })
- save()
  })
 }
 function config(){
@@ -568,7 +611,7 @@ function config(){
 }
 const actions={
  nav:i=>{tab=i;period=-1;filter=-1;render();window.scrollTo(0,0);$('tabs').querySelector('.on').scrollIntoView({block:'nearest',inline:'nearest'})},
- config,seed,start:openShift,example,add:pushLine,checkout,edit,move,stock:adjust,export:download,
+ config,scenario:switchDemo,back:()=>switchDemo(false),start:openShift,example,add:pushLine,checkout,edit,move,stock:adjust,export:download,
  size:i=>{size=i;render()},extra:i=>{extras.has(i)?extras.delete(i):extras.add(i);render()},
  less:()=>{units--;render()},more:()=>{units++;render()},channel:i=>{channel=i;render()},payment:i=>{method=i;cash='';render()},
  bill:i=>{cash=dec([Math.max(due(),0),2000,5000,10000][i]);$('cash').value=cash;validate()},
@@ -604,9 +647,9 @@ const actions={
  if(cents(counted)===null)return toast('Digite o valor encontrado na gaveta.')
  modal('Encerrar este turno?',row('Valor previsto na gaveta',money(z.expected))+row('Valor encontrado na gaveta',money(cents(counted)))+note(difference(s,z))+note('Após encerrar, este turno ficará disponível apenas para consulta.'),'Confirmar fechamento',()=>{s.actual=cents(counted);s.closed=Date.now();save()})
  },
- reset:()=>modal('Reiniciar demonstração?',note('Isso apaga todos os pedidos, turnos, movimentos e personalizações deste navegador. Exporte antes de prosseguir.')+input('Digite REINICIAR para confirmar','confirmReset','','text',12),'Reiniciar',()=>{
+ reset:()=>modal(rush?'Recomeçar este exemplo?':'Reiniciar demonstração?',note(rush?'Isso restaura os '+amounts[rush]+' pedidos fictícios e descarta suas alterações neste exemplo. A loja principal será preservada.':'Isso apaga todos os pedidos, turnos, movimentos e personalizações deste navegador. Exporte antes de prosseguir.')+input('Digite REINICIAR para confirmar','confirmReset','','text',12),'Reiniciar',()=>{
  if(value('confirmReset')!=='REINICIAR')return 'Confirmação incorreta.'
- db=fresh();clean();tab=0;period=-1;counted='';if(save()&&local)location.reload()
+ db=fresh();if(rush){rushDay();db.name=$('storeName').textContent}clean();tab=rush?1:0;period=-1;counted='';if(save()&&local)location.reload()
  })
 }
 document.addEventListener('click',e=>{
@@ -624,6 +667,8 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{if(e.target.id==='period'){period=+value('period');render()}})
 $('config').onclick=config
 function render(){
+ $('rushInfo').hidden=!rush
+ $('rushInfo').innerHTML=rush?'<div><b>'+names[rush]+' · dados separados da loja</b><br>'+['','Acompanhe uma venda e confira o troco.','Confira descontos, despesas e um cancelamento.','Veja a fila de preparo, as reposições e os cancelamentos.'][rush]+'</div>'+button('Voltar à loja','back'):''
  $('storeName').textContent=db.name
  $('saveInfo').textContent=local?'Dados neste navegador':'Sessão temporária'
  $('tabs').innerHTML=tabs.map((x,i)=>button(icon(i)+(i===7&&innerWidth<=1000?'Custos':x)+(i===2&&stats().pending.length?'<em>'+stats().pending.length+'</em>':''),'nav',i,tab===i?'on':'')).join('')
@@ -652,7 +697,7 @@ $('lesson').onclick=()=>{
  ['Finalize a venda','A finalização registra uma venda simulada, desconta as porções do estoque e envia o pedido para a fila.','O comprovante pode ser impresso. Use Novo pedido para voltar ao balcão ou abra Pedidos para acompanhar a produção.',sales]
  ],[
  ['Personalize a demonstração','Em Minha loja, informe o nome da açaiteria. Ele aparece no painel, nos slides, nas comandas e nos comprovantes.','Use dados fictícios. O histórico fica neste navegador e pode ser apagado em Reiniciar demonstração. Exporte os turnos antes de apagar.',[['Loja',db.name],['Turnos',db.shifts.length],['Armazenamento',local?'Neste navegador':'Temporário']]],
- ['O turno em uma tela','Os indicadores acompanham o turno mais recente. A venda entra no painel assim que é finalizada, mesmo antes da entrega.','No primeiro acesso, carregue o turno de exemplo para demonstrar as telas com pedidos fictícios. Isso altera os saldos locais.',sales],
+ ['O turno em uma tela','Os indicadores acompanham o turno mais recente. A venda entra no painel assim que é finalizada, mesmo antes da entrega.','Na Visão geral, alterne entre os turnos leve, médio e pesado. Cada exemplo mantém seu próprio histórico, separado da loja.',sales],
  ['Entenda o movimento','Uma compra pode incluir vários copos. O ticket médio divide o total vendido pelo número de pedidos válidos.','Confira as barras para saber quais tamanhos saíram mais e quanto entrou em cada forma de pagamento.',[orders,cups,['Ticket médio',money(avg)]]],
  ['De onde vêm as vendas?','Veja quanto entrou por balcão, retirada e entrega. O ranking de adicionais mostra quantas porções saíram nos pedidos válidos.','Use esses números para planejar a reposição. Cada copo pode levar mais de um adicional.',byChannel(z).map(([n,v])=>[n,money(v)])],
  ['Quanto sobrou até agora?','O saldo estimado desconta das vendas o custo dos produtos e as despesas pagas pela gaveta.','Outras despesas, perdas e taxas não registradas ficam de fora. O valor é uma estimativa parcial.',[gross,['Custo dos produtos',money(cost)],spending,['Saldo estimado',money(net)]]],
@@ -689,6 +734,10 @@ $('lesson').onclick=()=>{
  $('deck').dispatchEvent(new CustomEvent('reportSlides',{detail:{pages:sets[tab],title:tabs[tab],demo:false}}))
 }
 
+if(rush&&!revision){
+ rushDay()
+ try{db.name=JSON.parse(localStorage.getItem('coporoxo.store.2'))?.name||db.name}catch{}
+}
 save();render()
 })()
 
