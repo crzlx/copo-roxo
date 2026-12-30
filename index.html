@@ -400,6 +400,61 @@ main{padding-bottom:66px}
  #deck #chapterRows button{font-size:13px;padding:10px;gap:6px}
 }
 @media(max-height:420px){.chapterHint{display:none}}
+@media screen{
+:root[data-look]{--base:#fff;--card:#fff;--text:#19243b;--secondary:#53607a;--edge:#dce1ec;--tint:color-mix(in srgb,var(--highlight) 10%,var(--card));--deep:color-mix(in srgb,var(--brandColor) 42%,#111321);--shade:color-mix(in srgb,var(--brandColor) 15%,var(--base));--wash:linear-gradient(135deg,var(--shade),var(--base) 72%)}
+:root[data-look=dark]{color-scheme:dark;--base:#090a0e;--card:#191b23;--text:#f5f5fc;--secondary:#bac3d6;--edge:#373b4b;--shade:color-mix(in srgb,var(--brandColor) 30%,#090a0e)}
+:root[data-fade=no]{--wash:var(--base)}
+html[data-look] body{min-height:100vh;background:var(--wash) fixed;color:var(--text)}
+#paletteButton{display:inline-grid;place-items:center;width:39px;height:39px;padding:0!important;border:1px solid var(--edge);border-radius:50%;background:var(--card);color:var(--highlight);flex:none;margin:0}
+#paletteButton:hover{box-shadow:0 0 0 4px var(--tint)}
+#paletteButton svg{display:block;background:none;margin:0;padding:0}
+#look{font:500 15px/1.5 Manrope,'Segoe UI',sans-serif;color:var(--text);background:var(--card);border:1px solid var(--edge);border-radius:23px;box-sizing:border-box;width:min(385px,94vw);max-width:94vw;padding:23px;margin:auto;box-shadow:0 24px 80px #08091642}
+#look::backdrop{background:#080a1688;backdrop-filter:blur(4px)}
+#look .lookHead,#look .modes,#look .tones,#look label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#look strong{font-size:21px;letter-spacing:-.6px}
+#look p,#look label{font-size:14px;color:var(--secondary);margin:18px 0 9px;font-weight:650}
+#look label{justify-content:start;margin:22px 0;gap:10px;cursor:pointer}
+#look input{appearance:auto;height:19px;width:19px;padding:0;accent-color:var(--brandColor);margin:0}
+#look button{background:var(--card);color:var(--text);padding:10px;border-radius:12px;cursor:pointer;font:700 14px Manrope,Arial,sans-serif;border:1px solid var(--edge);margin:0;min-width:0}
+#look .lookHead:first-child button{border:0;font-size:21px;padding:0 6px}
+#look .modes button{flex:1}
+#look .modes [aria-pressed=true]{background:var(--tint);border-color:var(--highlight);color:var(--highlight)}
+#look button.finish{color:white;background:var(--brandColor);padding-inline:20px}
+#look .tones button{border:0;background:var(--sw);color:white;width:min(39px,10vw);aspect-ratio:1;padding:0;border-radius:50%;font-size:19px}
+#look .tones [aria-pressed=true]{outline:2px solid var(--highlight);outline-offset:3px}
+#look button:hover{filter:brightness(1.12)}
+}
+@media print{#look,#paletteButton{display:none!important}}
+
+@media screen{
+:root[data-look]{--plum:var(--text);--violet:var(--highlight);--line:var(--edge);--muted:var(--secondary)}
+#rail{background:linear-gradient(170deg,var(--deep),#100f1a)}
+#rail button.on,#ticket .chosen,#ticket .primary{color:#23143a}
+#lesson,main .primary,#modal .primary,#ask,#prompt button,#talk .user{background:var(--brandColor);color:white}
+.banner,article#ticket{background:linear-gradient(115deg,var(--deep),var(--brandColor));color:white}
+article:not(#ticket):not(#panel article),.metrics>div:not(:first-child),#modal,#helper,.pos .buy,.demoList,#badge,.choices button,input,select,textarea{background:var(--card);color:var(--text);border-color:var(--edge)}
+.metrics>div:first-child{background:var(--deep)}
+main button:not(.primary,.danger),#modal button:not(.danger,.primary),#questions button,#talk button,h3 i,#rushInfo,#talk>div:not(.user),.saleCard .note{background:var(--tint);color:var(--highlight)}
+#ticket button:not(.primary,.chosen){color:white;background:#ffffff16}
+#ticket .chosen,#ticket button.primary{background:var(--lime);color:#241236}
+#rushInfo button{background:var(--brandColor);color:white}
+#talk{background:var(--base)}
+main .cups span,main .choices button:not(.chosen) b{color:var(--text)}
+main .choices button.chosen,main button.chosen{box-shadow:inset 0 0 0 2px var(--highlight);border-color:var(--highlight)}
+main .banner button:not(.primary){background:white;color:var(--brandColor)}
+
+#rail #lesson,.menu .chosen:after,.pos>article:first-child .chosen:after{background:var(--brandColor)}
+#diff,.guide .math,.guide #gItems{color:var(--highlight)}
+#tip,.guide dd{color:var(--secondary)}
+#readAll,#readAll .guide,.bowl .bill,.bill .fields input{background:var(--card);color:var(--text)}
+.bill .fields input,.guide dl>div{border-color:var(--edge)}
+.bill button[aria-pressed=true],.bill #sell,.ledger .totals div{background:var(--brandColor);color:white}
+.ledger{background:var(--deep)}
+#ticket .choices button.chosen{box-shadow:none}
+main .demoList button.chosen{color:var(--highlight)}
+
+#paletteButton{width:36px;height:36px}
+}
 </style></head><body><aside id="rail"><div id="brandRow"><div id="identity"><svg width="38" height="42" viewBox="0 0 32 36" aria-hidden="true"><path d="M5 13h22l-3 18q0 3-4 3h-8q-4 0-4-3Z" fill="#cb93ff"/><path stroke="#cf96ff" stroke-width="3" d="M6 12h20M17 11l5-9h7" fill="none" stroke-linecap="round"/><path fill="#ceff84" d="M15 10Q4 10 5 1q10 0 10 9"/></svg><b id="storeName"></b></div>
 <button id="fold" aria-controls="tabs" aria-expanded="true" aria-label="Recolher menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="18" rx="4"/><path d="M9 3v18m8-12-3 3 3 3"/></svg></button></div>
 <nav id="tabs" aria-label="Navegação principal"></nav>
@@ -1236,4 +1291,43 @@ if(rush&&!revision){
 completeMenu();save();render()
 })()
 
+</script>
+<script>;(()=>{
+const root=document.documentElement, app='copo-roxo',home=app==='portfolio',k='appearance.'+app
+const colors=[['Violeta','#7136c1','#ccafff'],['Azul','#215aca','#9bc1ff'],['Esmeralda','#086955','#83ead3'],['Rosa','#ae2867','#ffa3cf'],['Terracota','#a24012','#ffb890'],['Índigo','#4d47c7','#b1b3ff']]
+const defaults={tone:0,mode:home?'dark':'light',fade:true}
+let pref={...defaults}
+try{Object.assign(pref,JSON.parse(localStorage.getItem(k)))}catch{}
+if(home)pref.mode=root.dataset.theme==='light'?'light':'dark'
+const trigger=document.createElement('button')
+trigger.type='button';trigger.id='paletteButton';trigger.title='Personalizar aparência';trigger.ariaLabel=trigger.title
+trigger.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 3a9 9 0 1 0 0 18c4 0 1-4 3-5s6 1 6-5c0-4-4-8-9-8Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="12" r="1.55"/><circle cx="10" cy="8" r="1.55"/><circle cx="15" cy="8" r="1.55"/></g></svg>'
+document.querySelector('#badge').before(trigger)
+const box=document.createElement('dialog');box.id='look';box.setAttribute('aria-labelledby','lookTitle')
+box.innerHTML='<div class="lookHead"><strong id="lookTitle">Aparência</strong><button aria-label="Fechar" data-close>×</button></div><p>Tema</p><div class="modes"><button data-mode="light">☀　Claro</button><button data-mode="dark">☾　Escuro</button></div><p>Cor de destaque</p><div class="tones"></div><label><input type="checkbox"> Degradê de fundo</label><div class="lookHead"><button data-reset>Restaurar padrão</button><button data-close class="finish">Pronto</button></div>'
+document.body.append(box)
+const fade=box.querySelector('input')
+colors.forEach(([name,c],i)=>{let b=document.createElement('button');b.title=name;b.ariaLabel=name;b.style.setProperty('--sw',c);b.dataset.index=i;b.onclick=()=>{pref.tone=i;apply()};box.querySelector('.tones').append(b)})
+function apply(){
+ const [,base,soft]=colors[pref.tone]||colors[0]
+ const dark=pref.mode==='dark'
+ root.dataset.look=pref.mode;root.dataset.fade=pref.fade?'yes':'no'
+ root.style.setProperty('--brandColor',base);root.style.setProperty('--highlight',dark?soft:base)
+ box.querySelectorAll('[data-index]').forEach(b=>{let on=+b.dataset.index===pref.tone;b.setAttribute('aria-pressed',on);b.textContent=on?'✓':''})
+ box.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===pref.mode))
+ fade.checked=pref.fade
+ try{localStorage.setItem(k,JSON.stringify(pref))}catch{}
+}
+function change(mode){
+ if(home&&mode!==pref.mode){document.getElementById('theme').click();return}
+ pref.mode=mode;apply()
+}
+if(home)document.getElementById('theme').addEventListener('click',()=>{pref.mode=root.dataset.theme;apply()})
+box.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>change(b.dataset.mode))
+fade.onchange=()=>{pref.fade=fade.checked;apply()}
+box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>box.close())
+box.querySelector('[data-reset]').onclick=()=>{pref.tone=defaults.tone;pref.fade=true;change(defaults.mode)}
+trigger.onclick=()=>box.showModal()
+apply()
+})()
 </script></body></html>
